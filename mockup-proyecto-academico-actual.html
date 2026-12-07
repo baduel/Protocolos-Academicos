@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup · Proyecto académico (funcionamiento actual)</title>
+<style>
+:root{
+  --bg:#f3f2f1; --card:#fff; --ink:#201f1e; --ink2:#605e5c; --ink3:#8a8886; --line:#e1dfdd; --line2:#c8c6c4;
+  --brand:#0f6cbd; --brand-d:#0c3b5e; --nav:#1b1a19; --req:#a4262c; --ok:#107c10; --warn:#8a5a00; --warnbg:#fff4ce; --errbg:#fde7e9; --okbg:#dff6dd; --info:#eff6fc;
+  --r:4px; --font:"Segoe UI","Segoe UI Web (West European)",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);font-size:14px;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--brand)}
+.topbar{height:48px;background:var(--brand-d);color:#fff;display:flex;align-items:center;gap:16px;padding:0 16px}
+.topbar .waffle{width:20px;height:20px;display:grid;grid-template-columns:repeat(3,4px);gap:3px;opacity:.9}
+.topbar .waffle i{width:4px;height:4px;background:#fff;display:block}
+.topbar .app{font-weight:600}
+.topbar .env{font-size:12px;background:rgba(255,255,255,.15);padding:2px 8px;border-radius:10px}
+.topbar .sp{flex:1}
+.modes{display:flex;background:rgba(255,255,255,.12);border-radius:var(--r);padding:2px}
+.modes button{background:none;border:0;color:#fff;padding:6px 14px;border-radius:3px;cursor:pointer}
+.modes button[aria-pressed=true]{background:#fff;color:var(--brand-d);font-weight:600}
+.role{display:flex;align-items:center;gap:8px;font-size:12px}
+.role select{background:#fff;color:var(--ink);border:0;border-radius:3px;padding:4px 6px;max-width:300px}
+
+.shell{display:flex;height:calc(100% - 48px)}
+.sitemap{width:220px;background:#fff;border-right:1px solid var(--line);padding:8px 0;overflow:auto;flex:none}
+.sitemap h4{font-size:12px;color:var(--ink2);margin:14px 16px 4px;font-weight:600}
+.sitemap a{display:flex;align-items:center;gap:10px;padding:7px 16px;color:var(--ink);text-decoration:none;font-size:13px;border-left:3px solid transparent}
+.sitemap a.on{background:#edebe9;border-left-color:var(--brand);font-weight:600}
+.sitemap a .ic{width:16px;height:16px;border:1.5px solid var(--ink2);border-radius:3px;flex:none}
+.main{flex:1;overflow:auto;display:flex;flex-direction:column;min-width:0}
+
+/* command bar */
+.cmd{background:#fff;border-bottom:1px solid var(--line);display:flex;gap:2px;padding:4px 8px;flex-wrap:wrap}
+.cmd button{background:none;border:0;padding:6px 10px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cmd button:hover{background:#f3f2f1}
+.cmd button:disabled{color:var(--ink3);cursor:default;background:none}
+.cmd .dot{width:14px;height:14px;border-radius:2px;border:1.5px solid currentColor}
+.cmd .sep{width:1px;background:var(--line);margin:4px 6px}
+
+.notif{margin:0;padding:8px 20px;font-size:13px;display:flex;gap:8px;align-items:flex-start;border-bottom:1px solid var(--line)}
+.notif.warn{background:var(--warnbg)} .notif.err{background:var(--errbg)} .notif.ok{background:var(--okbg)} .notif.info{background:var(--info)}
+
+/* record header */
+.rhead{background:#fff;padding:14px 20px 0;border-bottom:1px solid var(--line)}
+.rhead .ttl{display:flex;align-items:flex-start;gap:14px}
+.avatar{width:44px;height:44px;border-radius:50%;background:#c7e0f4;color:var(--brand-d);display:grid;place-items:center;font-weight:600;flex:none}
+.rhead h1{font-size:20px;margin:0;font-weight:600}
+.rhead .sub{color:var(--ink2);font-size:13px;margin-top:2px}
+.hfields{margin-left:auto;display:flex;gap:28px;text-align:right}
+.hfields div b{display:block;font-weight:600;font-size:14px}
+.hfields div span{font-size:12px;color:var(--ink2)}
+.tabs{display:flex;gap:4px;margin-top:12px;overflow:auto}
+.tabs button{background:none;border:0;padding:10px 12px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;color:var(--ink2)}
+.tabs button.on{border-bottom-color:var(--brand);color:var(--ink);font-weight:600}
+.tabs button.hiddenTab{display:none}
+
+.body{padding:16px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:1100px){.body{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:var(--r);box-shadow:0 1.6px 3.6px rgba(0,0,0,.08),0 .3px .9px rgba(0,0,0,.06);padding:14px 18px;margin-bottom:16px}
+.panel>h3{margin:0 0 10px;font-size:15px;font-weight:600}
+.panel.hiddenSec{display:none}
+
+.f{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px;align-items:start;padding:7px 0;border-bottom:1px solid #f3f2f1}
+.f:last-child{border-bottom:0}
+.f.hide{display:none}
+.f label{color:var(--ink2);font-size:13px;padding-top:6px;line-height:1.3}
+.f label .star{color:var(--req);margin-left:2px;visibility:hidden}
+.f.required label .star{visibility:visible}
+.f .ln{font-size:11px;color:var(--ink3);display:block;font-family:Consolas,monospace}
+.f input,.f select,.f textarea{width:100%;border:1px solid transparent;border-bottom-color:var(--line2);background:#fff;padding:5px 8px;border-radius:2px}
+.f input:hover,.f select:hover,.f textarea:hover{border-color:var(--line2)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--brand);box-shadow:inset 0 -1px 0 var(--brand)}
+.f input[readonly],.f select:disabled,.f textarea[readonly]{background:#faf9f8;color:var(--ink2)}
+.f textarea{min-height:64px;resize:vertical}
+.f.invalid input,.f.invalid select,.f.invalid textarea{border-color:var(--req)}
+.f .msg{color:var(--req);font-size:12px;margin-top:3px;display:none}
+.f.invalid .msg{display:block}
+.rb{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:1px;background:#e8e0f7;color:#5c2e91;cursor:help}
+.rb.wf{background:#dfeefb;color:#0c3b5e}
+.rb.js{background:#fff4ce;color:#6b4a00}
+.rb.pa{background:#dff6dd;color:#0b5a0b}
+
+/* ===== Formulario con estilo Unified Interface (como el CRM actual) ===== */
+#formMode{background:#f5f5f5}
+.fcmd{margin:8px 8px 0;border:0;border-radius:8px;box-shadow:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);padding:6px 8px;gap:0;align-items:center;font-size:14px;color:#242424}
+.fcmd{flex-wrap:wrap}
+.fcmd button{padding:6px 6px;gap:5px;color:#242424;white-space:nowrap;flex:none}
+.fcmd button.ico{padding:6px 8px}
+.fcmd .ic{display:inline-block;width:18px;text-align:center;font-size:15px;line-height:1;filter:grayscale(1) contrast(1.4);opacity:.85}
+.fcmd .ic.plus{color:#0f6cbd;filter:none;opacity:1}
+.fcmd .chev,.tabs .chev{font-size:12px;color:#616161;margin-left:2px}
+.fcmd .sep{align-self:stretch}
+.fcmd .grow{flex:1}
+.fcmd .share{border:1px solid #d1d1d1;padding:3px 10px;font-size:13px;margin-left:4px}
+.fcmd #bTech.on{background:#ebf3fc;color:#0f6cbd}
+#notifs:not(:empty){margin:8px 8px 0}
+.rhead{margin:8px;border:0;border-radius:8px;box-shadow:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14);padding:16px 20px 0}
+.rhead .ttl{gap:24px}
+.tmain{flex:1;min-width:0}
+.rhead h1{font-size:20px;line-height:28px;font-weight:600;color:#242424}
+.rhead .sub{font-weight:600;color:#242424;font-size:14px;margin-top:2px}
+.hsave{color:#616161;font-size:14px;white-space:nowrap;padding-top:4px}
+.hfields{gap:0;text-align:left;align-items:flex-start;flex:none}
+.hfields>div{padding:0 12px;border-left:1px solid #e0e0e0;min-height:36px}
+.hfields>div:first-child{border-left:0}
+.hfields div b{font-size:14px;color:#242424}
+.hfields div span{font-size:12px;color:#424242;display:block}
+.howner{display:flex;gap:10px;align-items:center}
+.hfields .howner .oav{display:grid;color:#fff;font-size:13px}
+.oav{width:32px;height:32px;border-radius:50%;background:#e3008c;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none}
+.howner a{color:#0f6cbd;font-weight:600;font-size:14px;text-decoration:none}
+.howner a:hover{text-decoration:underline}
+.hchev{color:#616161;font-size:16px;padding:4px 6px 0 14px}
+.rhead .tabs{margin-top:14px;gap:6px}
+.rhead .tabs button{font-size:15px;padding:8px 6px 12px;margin:0 4px;color:#424242;border-bottom:3px solid transparent;border-radius:0}
+.rhead .tabs button:hover{color:#242424}
+.rhead .tabs button.on{font-weight:600;color:#242424;border-bottom-color:#0f6cbd}
+#formMode .body{padding:8px 8px 40px;gap:16px}
+#formMode .panel{border-radius:8px;padding:16px 14px 0;box-shadow:0 0 2px rgba(0,0,0,.12),0 2px 4px rgba(0,0,0,.14)}
+#formMode .panel>h3{font-size:16px;color:#242424}
+.gen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.gen .panel{margin:0}
+.technote{display:none;grid-column:1/-1;margin:0;font-size:12px;color:var(--ink2)}
+/* campos: etiqueta arriba, caja gris */
+#formMode .f{display:block;padding:0 0 18px;border:0}
+#formMode .f.hide{display:none}
+#formMode .f label{display:block;color:#242424;font-size:14px;padding:0 0 6px;line-height:20px}
+#formMode .f label .star{color:#c50f1f;margin-left:3px}
+#formMode .f .ln,#formMode .f .rb{display:none}
+#formMode .f input,#formMode .f select,#formMode .f textarea{background:#f5f5f5;border:1px solid transparent;border-radius:4px;padding:5px 12px;min-height:32px;font-size:14px;color:#242424;font-family:inherit}
+#formMode .f input:hover,#formMode .f select:hover,#formMode .f textarea:hover{border-color:#d1d1d1}
+#formMode .f input:focus,#formMode .f select:focus,#formMode .f textarea:focus{border-color:transparent;border-bottom:2px solid #0f6cbd;box-shadow:none;background:#fff}
+#formMode .f input[readonly],#formMode .f select:disabled,#formMode .f textarea[readonly]{background:#f5f5f5;color:#424242}
+#formMode .f textarea{line-height:20px;padding:6px 12px;min-height:40px;overflow:hidden;resize:none}
+#formMode .f input[type=date]{color-scheme:light}
+#formMode .f.invalid input,#formMode .f.invalid select,#formMode .f.invalid textarea,#formMode .f.invalid .lk{border-color:#c50f1f}
+/* búsqueda (lookup) */
+.lk{position:relative;display:flex;align-items:center;background:#f5f5f5;border:1px solid transparent;border-radius:4px;min-height:32px}
+.lk:hover{border-color:#d1d1d1}
+#formMode .lk select{background:transparent;border:0;appearance:none;-webkit-appearance:none;padding-right:34px;color:#616161;cursor:pointer}
+#formMode .lk select:focus{background:transparent;border-bottom:0}
+.lk .lkv{display:none;align-items:center;gap:6px;padding:0 10px;flex:1;min-width:0}
+.lk.has .lkv{display:flex}
+.lk.has select{display:none}
+.lkic{color:#424242;flex:none}
+.lk .lkv a{color:#0f6cbd;text-decoration:underline;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lkx{background:none;border:0;color:#0f6cbd;cursor:pointer;font-size:12px;padding:2px 4px}
+.lk.ro .lkx{display:none}
+.lks{position:absolute;right:10px;top:50%;transform:translateY(-55%) scaleX(-1);color:#424242;font-size:21px;pointer-events:none}
+/* sección y subcuadrícula (subgrid) */
+#formMode .panel>h3.sech{font-size:14px;font-weight:600;margin:0 0 12px}
+#formMode .f.half{max-width:50%}
+.sg{margin:0 0 16px}
+.sgcmd{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid #e0e0e0;font-size:14px}
+.sgcmd button{background:none;border:0;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:4px;cursor:pointer;color:#242424}
+.sgcmd button:hover{background:#f5f5f5}
+.sgcmd button:disabled{color:#bdbdbd;cursor:default;background:none}
+.sgcmd .ic.plus{color:#107c10;font-size:16px}
+.sgcmd .more{font-size:18px;padding:4px 10px;color:#424242}
+.sgmeta{margin-right:auto;font-size:12px;color:var(--ink3)}
+table.sgt{width:calc(100% - 36px);margin:0 18px;border-collapse:collapse;font-size:14px}
+.sgt th{text-align:left;font-weight:600;color:#242424;padding:14px 8px 12px;border-bottom:1px solid #e0e0e0;white-space:nowrap}
+.sgt td{padding:10px 8px;border-bottom:1px solid #f0f0f0;color:#242424}
+.sgt tbody tr:not(.sgempty):hover td{background:#f5f5f5}
+.sgt .n{text-align:right}
+.sgt .cb{width:48px}
+.sgt .po{width:40px;text-align:center}
+.sgt .pop{color:#0f6cbd;cursor:pointer;font-size:15px}
+.sgt .sa{font-weight:400}
+.sgt .chev{font-size:11px;color:#616161;font-weight:400}
+.sgt td a{color:#0f6cbd;text-decoration:none}
+.sgt td a:hover{text-decoration:underline}
+.sgt .rc{display:inline-block;width:16px;height:16px;border:1px solid #8a8886;border-radius:50%}
+.sgt .sim{white-space:nowrap}
+.sgt .sim .btn{padding:3px 8px;font-size:12px}
+.sgempty td{text-align:center;padding:16px 0 30px;border-bottom:1px solid #e0e0e0;font-size:14px}
+.eic{width:100px;height:100px;border-radius:50%;background:#c8c8c8;display:grid;place-items:center;margin:0 auto 10px}
+.sgfoot{margin:0 18px;padding:14px 0 0;font-size:13px;color:#424242}
+.techonly{display:none}
+body.tech .techonly{display:revert}
+body.tech .sgcmd .sgmeta{display:inline}
+/* modo técnico: muestra nombres lógicos y reglas */
+body.tech #formMode .f .ln{display:block}
+body.tech #formMode .f .rb{display:inline-block}
+body.tech .technote{display:block}
+@media (max-width:1100px){.gen{grid-template-columns:1fr}.hsave{display:none}}
+.lock{font-size:11px;color:var(--ink3);margin-left:4px}
+
+table.grid{width:100%;border-collapse:collapse;font-size:13px}
+table.grid th{text-align:left;font-weight:600;color:var(--ink2);border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap}
+table.grid td{border-bottom:1px solid #f3f2f1;padding:7px 8px;vertical-align:top}
+.gridhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.gridhead .meta{font-size:12px;color:var(--ink3)}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:3px;padding:5px 12px;cursor:pointer}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.empty{color:var(--ink3);font-size:13px;padding:16px 0;text-align:center}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;background:#edebe9}
+.pill.g{background:var(--okbg);color:#0b5a0b}.pill.r{background:var(--errbg);color:var(--req)}.pill.y{background:var(--warnbg);color:var(--warn)}.pill.b{background:#deecf9;color:var(--brand-d)}
+
+/* side: automations log */
+.side .panel{position:sticky;top:0}
+.log{max-height:520px;overflow:auto;font-size:12.5px}
+.log .ev{border-left:3px solid var(--line2);padding:6px 10px;margin-bottom:8px;background:#faf9f8;border-radius:0 3px 3px 0}
+.log .ev.wf{border-color:var(--brand)} .log .ev.rn{border-color:#8764b8} .log .ev.js{border-color:#c19c00} .log .ev.pa{border-color:var(--ok)} .log .ev.err{border-color:var(--req);background:var(--errbg)}
+.log .ev b{display:block;margin-bottom:2px}
+.log .ev .mail{margin-top:4px;padding:6px 8px;background:#fff;border:1px solid var(--line);border-radius:3px}
+.log .ev .mail div{color:var(--ink2)}
+.log .t{color:var(--ink3);font-size:11px}
+.statusflow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;margin-bottom:6px}
+.statusflow span{padding:3px 8px;border-radius:10px;background:#edebe9;color:var(--ink2)}
+.statusflow span.on{background:var(--brand);color:#fff;font-weight:600}
+.statusflow i{color:var(--ink3);font-style:normal}
+
+.blocker{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;place-items:center;z-index:20}
+.blocker.on{display:grid}
+.dialog{background:#fff;max-width:440px;padding:22px 24px;border-radius:4px;box-shadow:0 25px 50px rgba(0,0,0,.25)}
+.dialog h2{margin:0 0 8px;font-size:18px}
+.dialog p{color:var(--ink2);margin:0 0 16px}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--ink);color:#fff;padding:10px 14px;border-radius:4px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s;z-index:30;max-width:380px}
+.toast.on{opacity:1;transform:none}
+
+/* docs */
+.docs{padding:20px 28px 60px;max-width:1240px}
+.docs h2{font-size:20px;margin:28px 0 10px;font-weight:600;scroll-margin-top:12px}
+.docs h2:first-of-type{margin-top:6px}
+.docs h3{font-size:15px;margin:18px 0 8px}
+.docs p,.docs li{line-height:1.5}
+.docs .lead{color:var(--ink2);max-width:860px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.toc a{font-size:12.5px;text-decoration:none;background:#fff;border:1px solid var(--line);padding:4px 10px;border-radius:12px;color:var(--ink)}
+.docs table.grid{background:#fff;box-shadow:0 .3px .9px rgba(0,0,0,.08);border-radius:var(--r)}
+.docs table.grid td code,.docs code{font-family:Consolas,monospace;font-size:12px;background:#f3f2f1;padding:1px 4px;border-radius:3px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.kpi{background:#fff;border-radius:var(--r);padding:12px 14px;box-shadow:0 .3px .9px rgba(0,0,0,.08)}
+.kpi b{display:block;font-size:22px;font-weight:600}
+.kpi span{font-size:12px;color:var(--ink2)}
+.flow{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 .3px .9px rgba(0,0,0,.08);overflow:auto}
+.obs li{margin-bottom:6px}
+.tag{font-size:11px;font-weight:600;padding:1px 6px;border-radius:8px;white-space:nowrap}
+.tag.g{background:var(--okbg);color:#0b5a0b}.tag.y{background:var(--warnbg);color:var(--warn)}.tag.r{background:var(--errbg);color:var(--req)}.tag.n{background:#edebe9;color:var(--ink2)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2);margin:6px 0 0}
+.hidden{display:none!important}
+
+/* sitemap extras */
+.sitemap .grp{display:flex;align-items:center;gap:10px;padding:7px 16px;font-size:13px;color:var(--ink)}
+.sitemap .grp .chev{margin-left:auto;color:var(--ink2);font-size:11px}
+.sitemap .ham{padding:4px 16px 8px;color:var(--ink2);font-size:18px;line-height:1}
+
+/* list view */
+.lwrap{padding:10px 12px 16px;display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
+.lcmd{background:#fff;border-radius:var(--r);box-shadow:0 .3px .9px rgba(0,0,0,.1);display:flex;align-items:center;gap:2px;padding:4px 8px;flex-wrap:wrap}
+.lcmd button{background:none;border:0;padding:7px 10px;border-radius:3px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.lcmd button:hover{background:#f3f2f1}
+.lcmd button:disabled{color:var(--ink3);cursor:default;background:none}
+.lcmd .sp{flex:1}
+.lcmd .share{border:1px solid var(--line2);font-size:12.5px;padding:4px 10px}
+.lcard{background:#fff;border-radius:var(--r);box-shadow:0 .3px .9px rgba(0,0,0,.1);display:flex;flex-direction:column;min-height:0;flex:1}
+.lhead{display:flex;align-items:center;gap:12px;padding:14px 20px 10px;flex-wrap:wrap}
+.vsel{position:relative}
+.vsel>button{background:none;border:0;font-size:20px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;padding:2px 4px;border-radius:3px}
+.vsel>button:hover{background:#f3f2f1}
+.vsel>button small{font-size:12px;color:var(--ink2);font-weight:400}
+.vmenu{position:absolute;top:100%;left:0;background:#fff;border-radius:4px;box-shadow:0 6.4px 14.4px rgba(0,0,0,.13),0 1.2px 3.6px rgba(0,0,0,.11);z-index:15;min-width:380px;padding:6px 0;display:none}
+.vmenu.on{display:block}
+.vmenu h5{margin:6px 14px 4px;font-size:12px;color:var(--ink2);font-weight:600}
+.vmenu button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 14px;cursor:pointer}
+.vmenu button:hover{background:#f3f2f1}
+.vmenu button.on{font-weight:600;color:var(--brand)}
+.lhead .sp{flex:1}
+.lhead .lnk{background:none;border:0;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:3px}
+.lhead .lnk:hover{background:#f3f2f1}
+.lsearch{border:1px solid var(--line2);border-radius:3px;display:flex;align-items:center;gap:6px;padding:0 8px;height:32px;width:220px}
+.lsearch input{border:0;outline:0;flex:1;min-width:0;background:none}
+.ltable{overflow:auto;flex:1;padding:0 20px}
+table.lv{width:100%;border-collapse:collapse;font-size:14px;min-width:1150px}
+table.lv th{position:sticky;top:0;background:#fff;text-align:left;font-weight:600;padding:12px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none;z-index:1}
+table.lv th:hover{background:#f3f2f1}
+table.lv th.num,table.lv td.num{text-align:right}
+table.lv th .ar{color:var(--req);margin-left:4px}
+table.lv th .dd{color:var(--ink2);font-size:10px;margin-left:4px}
+table.lv td{padding:11px 8px;border-bottom:1px solid #edebe9;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis}
+table.lv tr:hover td{background:#f5f5f5}
+table.lv tr.sel td{background:#deecf9}
+table.lv td a{cursor:pointer}
+table.lv .cb{width:36px}
+table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
+.lfoot{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2)}
+.testbanner{font-size:12px;background:var(--warnbg);color:var(--warn);padding:6px 20px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <span class="waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="app">Proyectos de investigación</span>
+  <span class="env">APEC PROD · mockup</span>
+  <span class="sp"></span>
+  <div class="role" id="roleBox">
+    <label for="role">Simular usuario con rol:</label>
+    <select id="role">
+      <option value="jefatura">APEC-Jefatura de investigación</option>
+      <option value="asistente">APEC-Asistente de jefatura de investigación</option>
+      <option value="medico_si">APEC-Médico Proyecto académico (es participante)</option>
+      <option value="medico_no">APEC-Médico Proyecto académico (NO es participante)</option>
+      <option value="otro">Otro rol (sin restricción de script)</option>
+    </select>
+  </div>
+  <div class="modes" role="group" aria-label="Vista">
+    <button id="mList" aria-pressed="true">Vista principal</button>
+    <button id="mForm" aria-pressed="false">Formulario</button>
+    <button id="mDocs" aria-pressed="false">Campos y reglas</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sitemap" aria-label="Mapa del sitio">
+    <div class="ham" aria-hidden="true">☰</div>
+    <a href="#"><span class="ic"></span>Inicio</a>
+    <div class="grp"><span class="ic" style="width:16px;height:16px;border:1.5px solid var(--ink2);border-radius:50%"></span>Recientes<span class="chev">⌄</span></div>
+    <div class="grp"><span class="ic" style="width:16px"></span>Anclado<span class="chev">⌄</span></div>
+    <h4>Área de trabajo</h4>
+    <a href="#"><span class="ic"></span>Paneles</a>
+    <a href="#"><span class="ic"></span>Proyectos de industria</a>
+    <a class="on" href="#" id="navAca"><span class="ic"></span>Proyectos académicos</a>
+    <a href="#"><span class="ic"></span>Participantes</a>
+    <a href="#"><span class="ic"></span>Reportes de investigación</a>
+    <a href="#"><span class="ic"></span>Clientes</a>
+    <a href="#"><span class="ic"></span>Listados de insumos</a>
+    <h4>Programación de citas</h4>
+    <a href="#"><span class="ic"></span>Citas</a>
+    <a href="#"><span class="ic"></span>Pacientes</a>
+  </nav>
+
+  <!-- ================= LIST MODE ================= -->
+  <main class="main" id="listMode">
+    <div class="lwrap">
+      <div class="lcmd">
+        <button disabled>←</button>
+        <button>▦ Vista centrada</button>
+        <button>▧ Mostrar gráfico</button>
+        <button id="lNew">＋ Nuevo</button>
+        <button id="lDel" disabled>🗑 Eliminar</button>
+        <button id="lRefresh">⟳ Actualizar</button>
+        <button>▮ Visualizar esta vista</button>
+        <button>✉ Enviar un vínculo por correo</button>
+        <button>⌄</button>
+        <button>⇉ Flujo ⌄</button>
+        <button>▤ Ejecutar informe ⌄</button>
+        <button>⋮</button>
+        <span class="sp"></span>
+        <button class="share">↗ Compartir ⌄</button>
+      </div>
+      <div class="lcard">
+        <div class="testbanner">Datos de prueba ficticios: títulos, claves, fechas y personas son inventados para visualizar la vista.</div>
+        <div class="lhead">
+          <div class="vsel">
+            <button id="vBtn" aria-haspopup="true"><span id="vName">Proyectos de investigación académicos activo</span><small>⌄</small></button>
+            <div class="vmenu" id="vMenu">
+              <h5>Vistas del sistema</h5>
+              <button data-v="activo">Proyectos de investigación académicos activo <small style="color:var(--ink3)">(predeterminada)</small></button>
+              <button data-v="estatus">Proyectos académicos por estatus</button>
+              <button data-v="inactivo">Proyectos de investigación académicos inactivo</button>
+              <button data-v="mis">Mis Proyectos de investigación académicos</button>
+            </div>
+          </div>
+          <span class="sp"></span>
+          <button class="lnk">▦ Editar columnas</button>
+          <button class="lnk">⊽ Editar filtros</button>
+          <label class="lsearch"><span aria-hidden="true">⌕</span><input id="lq" placeholder="Filtrar por palabra clave"></label>
+        </div>
+        <div class="ltable">
+          <table class="lv">
+            <thead><tr id="lHead"></tr></thead>
+            <tbody id="lBody"></tbody>
+          </table>
+        </div>
+        <div class="lfoot"><span id="lCount"></span><span>Página 1</span></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ================= FORM MODE ================= -->
+  <main class="main hidden" id="formMode">
+    <div class="cmd fcmd">
+      <button id="bBack" title="Atrás" class="ico"><span class="ic">←</span></button>
+      <span class="sep"></span>
+      <button class="ico" title="Abrir lista de registros" data-soon><span class="ic">☰</span></button>
+      <button class="ico" title="Abrir en una ventana nueva" data-soon><span class="ic">⧉</span></button>
+      <span class="sep"></span>
+      <button class="ico" title="Ver nombres técnicos y reglas" id="bTech"><span class="ic">✎</span></button>
+      <button id="bSave"><span class="ic">💾</span>Guardar</button>
+      <button id="bSaveClose"><span class="ic">🗐</span>Guardar y cerrar</button>
+      <button id="bNew"><span class="ic plus">＋</span>Nuevo</button>
+      <button data-soon><span class="ic">🗑</span>Eliminar</button>
+      <button id="bRefresh"><span class="ic">↻</span>Actualizar</button>
+      <button data-soon><span class="ic">🔍</span>Comprobar acceso</button>
+      <button data-soon><span class="ic">👤</span>Asignar</button>
+      <button data-soon><span class="ic">≫</span>Flujo <span class="chev">⌄</span></button>
+      <button data-soon><span class="ic">🗎</span>Plantillas de Word <span class="chev">⌄</span></button>
+      <button data-soon><span class="ic">▥</span>Ejecutar informe <span class="chev">⌄</span></button>
+      <span class="grow"></span>
+      <button id="bReset" class="ico" title="Reiniciar simulación (solo del mockup)"><span class="ic">⟲</span></button>
+      <button data-soon class="share"><span class="ic">⇪</span>Compartir <span class="chev">⌄</span></button>
+    </div>
+    <div id="notifs"></div>
+
+    <section class="rhead">
+      <div class="ttl">
+        <div class="tmain">
+          <h1 id="hTitle">Nuevo Proyecto académico</h1>
+          <div class="sub">Proyecto académico</div>
+        </div>
+        <div class="hsave" id="hSave"></div>
+        <div class="hfields">
+          <div><b id="hFolio">—</b><span>Folio</span></div>
+          <div><b id="hStatus">Captura</b><span>Estatus</span></div>
+          <div class="howner"><span class="oav" id="hAv">DU</span><div><a href="#" id="hOwner" onclick="return false">Dr. Usuario de ejemplo</a><span>Propietario</span></div></div>
+          <span class="hchev">⌄</span>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" id="tabs">
+        <button data-tab="general" class="on">General</button>
+        <button data-tab="servicios">Servicios solicitados</button>
+        <button data-tab="participantes">Participantes</button>
+        <button data-tab="aprobacion">Aprobación</button>
+        <button data-tab="reportes">Reportes</button>
+        <button data-tab="sla" class="hiddenTab">SLA</button>
+        <button data-rel>Relacionados <span class="chev">⌄</span></button>
+      </div>
+    </section>
+
+    <div class="body">
+      <div id="tabBodies">
+        <!-- GENERAL -->
+        <div data-body="general" class="gen">
+          <section class="panel">
+            <div class="f required" data-f="crm_name"><label>Título del proyecto<span class="star">*</span><span class="ln">crm_name</span></label><div><input id="crm_name" maxlength="271"><div class="msg">Campo obligatorio.</div></div></div>
+            <div class="f required" data-f="crm_departamento_id"><label>Especialidad<span class="star">*</span><span class="ln">crm_departamento_id</span></label><div>
+              <div class="lk" id="lkEsp">
+                <span class="lkv"><svg class="lkic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" fill="none" stroke="currentColor"/><path d="M1.5 6h13M6 6v7.5M3 4.2h2" stroke="currentColor" fill="none"/><circle cx="10.5" cy="9.5" r="2" fill="none" stroke="currentColor"/></svg><a href="#" id="lkName" onclick="return false"></a><button type="button" class="lkx" id="lkX" title="Quitar Especialidad">✕</button></span>
+                <select id="crm_departamento_id"><option value="">Buscar Especialidad</option></select>
+                <span class="lks" aria-hidden="true">⌕</span>
+              </div><div class="msg">Campo obligatorio.</div></div></div>
+            <div class="f" data-f="crm_fecha_inicio"><label>Fecha de inicio<span class="star">*</span><span class="rb" title="RN-Academico-04: obligatorio cuando hay Clave de aprobación de comités">RN-04</span><span class="ln">crm_fecha_inicio</span></label><div><input type="date" id="crm_fecha_inicio"><div class="msg">Obligatorio porque ya existe Clave de aprobación de comités.</div></div></div>
+            <div class="f" data-f="crm_fecha_termino"><label>Fecha de término<span class="star">*</span><span class="rb" title="RN-Academico-04: obligatorio cuando hay Clave de aprobación de comités">RN-04</span><span class="ln">crm_fecha_termino</span></label><div><input type="date" id="crm_fecha_termino"><div class="msg">Obligatorio porque ya existe Clave de aprobación de comités.</div></div></div>
+            <div class="f" data-f="crm_presentacion"><label>Fecha de presentación inicial<span class="star">*</span><span class="ln">crm_presentacion</span></label><div><input type="date" id="crm_presentacion"></div></div>
+          </section>
+          <section class="panel">
+            <div class="f" data-f="crm_inextenso"><label>Protocolo inextenso<span class="star">*</span><span class="ln">crm_inextenso · máx. 4,000</span></label><div><textarea id="crm_inextenso" maxlength="4000" placeholder="---"></textarea></div></div>
+          </section>
+          <!-- sección con Fecha de creación (createdon): oculta en el formulario real -->
+          <p class="technote">Sección con <b>Fecha de creación</b> (<code>createdon</code>) — oculta en el formulario real.</p>
+        </div>
+
+        <!-- SERVICIOS -->
+        <div data-body="servicios" class="hidden">
+          <section class="panel">
+            <h3 class="sech">Servicios solicitados</h3>
+            <div class="f half" data-f="crm_fecha_elaboracin"><label>Fecha elaboración<span class="star">*</span><span class="ln">crm_fecha_elaboracin</span></label><div><input type="date" id="crm_fecha_elaboracin"></div></div>
+            <div class="sg">
+              <div class="sgcmd">
+                <span class="sgmeta techonly">Listados de insumos (Proyecto académico) · Vista: Listados de insumos investigación académico · 4 por página</span>
+                <button type="button" id="insNew"><span class="ic plus">＋</span>Crear Listado de insumo</button>
+                <button type="button" id="insAdd"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="2.5" width="10" height="12" rx="1" fill="none" stroke="currentColor"/><path d="M6 2.5V1.5h4v1M6 8.5l1.5 1.5L10.5 7" fill="none" stroke="currentColor"/></svg>Agregar Listado de ins...</button>
+                <button type="button" class="more" title="Más comandos" id="insMore">⋮</button>
+              </div>
+              <table class="sgt">
+                <thead><tr><th class="cb"></th><th>Nombre del insumo <span class="sa">↑</span><span class="chev">⌄</span></th><th class="n">Cantidad <span class="chev">⌄</span></th><th class="n">Disponibles <span class="chev">⌄</span></th><th class="po"><span title="Ver registros" class="pop">⧉</span></th><th class="techonly sim">Simular (PA)</th></tr></thead>
+                <tbody id="gInsumos"></tbody>
+              </table>
+              <div class="sgfoot" id="insCount">Filas: 0</div>
+              <p class="technote" style="margin-top:8px"><span class="rb pa">Power Automate</span> <b>Disponibles</b> se descuenta automáticamente cuando una cita del protocolo pasa a estatus 2 o se cierra una nota preoperatoria, y se regresa cuando la cita pasa a estatus 3. Prueba con los botones de la columna «Simular».</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- PARTICIPANTES -->
+        <div data-body="participantes" class="hidden">
+          <section class="panel">
+            <h3>Decanos</h3>
+            <div class="gridhead"><b>Participantes (Proyecto académico)</b><span class="meta">Vista: Participantes academia · tipo Residente, Becario o Tutor y/o adscrito</span></div>
+            <table class="grid"><thead><tr><th>Tipo participante académico</th><th>Participante (usuario)</th><th>Correo</th><th>Estado</th></tr></thead><tbody id="gPart"></tbody></table>
+          </section>
+          <section class="panel">
+            <div class="gridhead"><b>Participantes adicionales</b><span class="meta">Vista: Participantes adicionales · tipo Otro</span></div>
+            <table class="grid"><thead><tr><th>Nombre otro participante</th><th>Mail</th><th>Cargo en el proyecto</th><th>Estado</th></tr></thead><tbody id="gAdic"></tbody></table>
+          </section>
+          <section class="panel">
+            <h3>Sujeto de estudio</h3>
+            <div class="f" data-f="crm_numero_pacientes"><label>Número de pacientes<span class="star">*</span><span class="ln">crm_numero_pacientes · 0–999</span></label><div><input type="number" min="0" max="999" id="crm_numero_pacientes"></div></div>
+            <div style="margin:10px 0">
+              <div class="gridhead"><b>Participantes (Proyecto académico)</b><span class="meta">Vista: Participantes pacientes · 8 por página</span></div>
+              <table class="grid"><thead><tr><th>Consentimiento aprobado</th><th>Paciente</th><th>Edad</th><th>Sexo</th><th>Correo</th><th>Teléfono</th></tr></thead><tbody id="gPac"></tbody></table>
+            </div>
+            <div class="f" data-f="crm_notificacion"><label>¿Enviar aprobación de consentimientos a jefatura?<span class="star">*</span><span class="rb" title="RN-Academico-03: visible solo con estatus Aprobado">RN-03</span><span class="rb wf" title="WF-90 al cambiar a Sí">WF-90</span><span class="ln">crm_notificacion</span></label><div><select id="crm_notificacion"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
+            <div class="f" data-f="crm_consentimientos_aprobados"><label>¿Revisión completa de consentimientos?<span class="star">*</span><span class="rb" title="RN-Academico-03: visible solo con estatus Aprobado">RN-03</span><span class="rb pa" title="Flujo PA al cambiar a Sí">PA</span><span class="ln">crm_consentimientos_aprobados</span></label><div><select id="crm_consentimientos_aprobados"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
+          </section>
+        </div>
+
+        <!-- APROBACION -->
+        <div data-body="aprobacion" class="hidden">
+          <section class="panel">
+            <h3>Aprobación de jefatura</h3>
+            <div class="f" data-f="crm_solicitar"><label>¿Solicitar aprobación de jefatura?<span class="star">*</span><span class="rb wf" title="WF-88 al cambiar a Sí">WF-88</span><span class="ln">crm_solicitar</span></label><div><select id="crm_solicitar"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
+            <div class="f" data-f="crm_aprobacion_jefatura"><label>Aprobación de jefatura<span class="star">*</span><span class="rb" title="RN-Academico-02: visible solo si ¿Solicitar aprobación? = Si">RN-02</span><span class="rb wf" title="WF-86 al cambiar">WF-86</span><span class="ln">crm_aprobacion_jefatura</span></label><div><select id="crm_aprobacion_jefatura"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
+            <div class="f" data-f="crm_comentarios"><label>Comentarios<span class="star">*</span><span class="rb" title="RN-Academico-01: obligatorio si Aprobación de jefatura = No">RN-01</span><span class="ln">crm_comentarios · máx. 2,000</span></label><div><textarea id="crm_comentarios" maxlength="2000"></textarea><div class="msg">Obligatorio cuando la jefatura responde «No».</div></div></div>
+          </section>
+          <section class="panel">
+            <h3>Aprobación de comités</h3>
+            <div class="f" data-f="crm_clave_apec"><label>Clave de aprobación de comités<span class="star">*</span><span class="rb" title="RN-Academico-04">RN-04</span><span class="rb wf" title="WF-85 al capturarla">WF-85</span><span class="ln">crm_clave_apec</span></label><div><input id="crm_clave_apec" maxlength="100"></div></div>
+            <div class="f" data-f="crm_fecha_aprobacion_comite"><label>Fecha de aprobación del comité<span class="star">*</span><span class="rb" title="RN-Academico-04: visible y obligatorio si hay clave">RN-04</span><span class="rb wf" title="WF-87 calcula fechas de reportes">WF-87</span><span class="ln">crm_fecha_aprobacion_comite</span></label><div><input type="date" id="crm_fecha_aprobacion_comite"><div class="msg">Obligatorio porque ya existe Clave de aprobación de comités.</div></div></div>
+          </section>
+          <section class="panel">
+            <h3>Cierre de proyecto</h3>
+            <div class="f" data-f="crm_finalizar"><label>Finalizar proyecto<span class="star">*</span><span class="rb" title="RN-Academico-04: visible solo si hay clave">RN-04</span><span class="rb wf" title="WF-89 al cambiar a Sí">WF-89</span><span class="ln">crm_finalizar</span></label><div><select id="crm_finalizar"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
+          </section>
+          <section class="panel" id="secCtrl" style="border:1px dashed var(--line2)">
+            <h3>Control Notificaciones <span class="pill">sección oculta en el formulario real</span></h3>
+            <div class="f" data-f="crm_fecha_reporte_semestre"><label>Fecha reporte semestral<span class="star">*</span><span class="rb wf">WF-87</span><span class="ln">crm_fecha_reporte_semestre</span></label><div><input type="date" id="crm_fecha_reporte_semestre" readonly></div></div>
+            <div class="f" data-f="crm_fecha_reporte_anual"><label>Fecha reporte anual<span class="star">*</span><span class="rb wf">WF-87</span><span class="ln">crm_fecha_reporte_anual</span></label><div><input type="date" id="crm_fecha_reporte_anual" readonly></div></div>
+          </section>
+        </div>
+
+        <!-- REPORTES -->
+        <div data-body="reportes" class="hidden">
+          <section class="panel">
+            <div class="gridhead"><b>Reportes de investigación (Proyecto académico)</b><span class="meta">Vista: Reportes de académico activo</span></div>
+            <table class="grid"><thead><tr><th>Folio (proyecto)</th><th>Tipo de reporte</th><th>Avance en el objetivo principal</th><th>% Avance del proyecto</th><th>Fecha de creación</th></tr></thead><tbody><tr><td colspan="5" class="empty">No hay datos disponibles. (En producción hay 0 reportes capturados en toda la tabla.)</td></tr></tbody></table>
+          </section>
+        </div>
+      </div>
+
+      <aside class="side">
+        <section class="panel">
+          <h3>Ciclo de estatus</h3>
+          <div class="statusflow" id="sflow"></div>
+          <h3 style="margin-top:14px">Bitácora de automatizaciones</h3>
+          <div class="legend"><span><span class="rb">RN</span> regla de negocio</span><span><span class="rb wf">WF</span> flujo clásico</span><span><span class="rb pa">PA</span> Power Automate</span><span><span class="rb js">JS</span> script</span></div>
+          <div class="log" id="log" style="margin-top:10px"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= DOCS MODE ================= -->
+  <main class="main hidden" id="docsMode">
+    <div class="docs">
+      <h2 id="d-resumen">Proyecto académico · funcionamiento actual</h2>
+      <p class="lead">Documentación extraída directamente de la configuración de <b>APEC PROD</b> (tabla <code>crm_proyecto_academico</code>, app <i>Proyectos de investigación</i>) el 7 de diciembre de 2026. Describe lo que hace el sistema hoy, sin cambios propuestos.</p>
+      <div class="toc">
+        <a href="#d-estatus">Estatus</a><a href="#d-campos">Campos</a><a href="#d-form">Formulario</a><a href="#d-js">Script y seguridad</a><a href="#d-rn">Reglas de negocio</a><a href="#d-wf">Flujos clásicos</a><a href="#d-pa">Power Automate</a><a href="#d-rel">Tablas relacionadas</a><a href="#d-vistas">Vistas</a><a href="#d-datos">Datos actuales</a><a href="#d-obs">Hallazgos</a>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><b>165</b><span>proyectos académicos</span></div>
+        <div class="kpi"><b>21</b><span>campos propios (crm_)</span></div>
+        <div class="kpi"><b>4</b><span>reglas de negocio</span></div>
+        <div class="kpi"><b>6</b><span>flujos clásicos</span></div>
+        <div class="kpi"><b>9</b><span>flujos Power Automate relacionados</span></div>
+        <div class="kpi"><b>1</b><span>script de formulario</span></div>
+      </div>
+
+      <h2 id="d-estatus">1. Ciclo de estatus</h2>
+      <div class="flow">
+        <svg viewBox="0 0 1100 300" width="100%" style="min-width:900px" role="img" aria-label="Diagrama de estatus">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#605e5c"/></marker></defs>
+          <style>.bx{fill:#fff;stroke:#c8c6c4;stroke-width:1.2}.bx.a{fill:#deecf9;stroke:#0f6cbd}.bx.g{fill:#dff6dd;stroke:#107c10}.bx.r{fill:#fde7e9;stroke:#a4262c}.bx.n{fill:#f3f2f1;stroke:#8a8886;stroke-dasharray:4 3}.t1{font:600 13px Segoe UI,sans-serif;fill:#201f1e}.t2{font:11px Segoe UI,sans-serif;fill:#605e5c}.ln{stroke:#605e5c;stroke-width:1.3;fill:none;marker-end:url(#ar)}</style>
+          <rect class="bx" x="10" y="40" width="150" height="54" rx="6"/><text class="t1" x="85" y="64" text-anchor="middle">Captura</text><text class="t2" x="85" y="81" text-anchor="middle">1 · al crear</text>
+          <rect class="bx a" x="240" y="40" width="190" height="54" rx="6"/><text class="t1" x="335" y="64" text-anchor="middle">Pendiente aprobación jefatura</text><text class="t2" x="335" y="81" text-anchor="middle">100000000</text>
+          <rect class="bx a" x="520" y="40" width="200" height="54" rx="6"/><text class="t1" x="620" y="64" text-anchor="middle">Pendiente aprobación de comités</text><text class="t2" x="620" y="81" text-anchor="middle">100000001</text>
+          <rect class="bx g" x="810" y="40" width="130" height="54" rx="6"/><text class="t1" x="875" y="64" text-anchor="middle">Aprobado</text><text class="t2" x="875" y="81" text-anchor="middle">100000002</text>
+          <rect class="bx r" x="240" y="190" width="190" height="54" rx="6"/><text class="t1" x="335" y="214" text-anchor="middle">Rechazado por jefatura</text><text class="t2" x="335" y="231" text-anchor="middle">100000004</text>
+          <rect class="bx" x="930" y="190" width="160" height="54" rx="6"/><text class="t1" x="1010" y="214" text-anchor="middle">Proyecto finalizado</text><text class="t2" x="1010" y="231" text-anchor="middle">2 · estado Inactivo</text>
+          <rect class="bx n" x="700" y="190" width="150" height="54" rx="6"/><text class="t1" x="775" y="214" text-anchor="middle">Vencido</text><text class="t2" x="775" y="231" text-anchor="middle">100000003 · sin automatización</text>
+          <path class="ln" d="M160,67 H238"/><text class="t2" x="166" y="58">WF-88</text><text class="t2" x="166" y="112">¿Solicitar? = Si</text>
+          <path class="ln" d="M430,67 H518"/><text class="t2" x="436" y="58">WF-86</text><text class="t2" x="436" y="112">Jefatura = Si</text>
+          <path class="ln" d="M720,67 H808"/><text class="t2" x="726" y="58">WF-85</text><text class="t2" x="726" y="112">se captura clave</text>
+          <path class="ln" d="M335,94 V188"/><text class="t2" x="342" y="140">WF-86 · Jefatura = No</text><text class="t2" x="342" y="154">(limpia solicitud y comentarios)</text>
+          <path class="ln" d="M240,217 H85 V96"/><text class="t2" x="96" y="160">puede volver a solicitar</text><text class="t2" x="96" y="174">(sigue en «Rechazado» hasta que lo haga)</text>
+          <path class="ln" d="M940,94 L1000,188"/><text class="t2" x="975" y="140">WF-89 · Finalizar = Si</text>
+        </svg>
+      </div>
+      <p style="font-size:13px;color:var(--ink2)">Todos los estatus salvo «Proyecto finalizado» pertenecen al estado <b>Activo</b>. Ninguna regla impide cambiar el estatus a mano desde el encabezado del registro.</p>
+
+      <h2 id="d-campos">2. Diccionario de campos</h2>
+      <p class="lead">21 campos personalizados más los del sistema que aparecen en el formulario. «Req.» es el nivel definido en la tabla; las reglas de negocio pueden volver obligatorio un campo en el formulario.</p>
+      <table class="grid" id="tFields"><thead><tr><th>Etiqueta</th><th>Nombre lógico</th><th>Tipo</th><th>Req.</th><th>Ubicación en formulario</th><th>Reglas / notas</th></tr></thead><tbody></tbody></table>
+
+      <h2 id="d-form">3. Formulario «Información» (Principal)</h2>
+      <p class="lead">El encabezado muestra <b>Folio</b>, <b>Estatus</b> y <b>Propietario</b>. Las 6 pestañas vienen <b>ocultas</b> por diseño, y el script de carga las muestra según el rol del usuario. También existen un formulario de tarjeta y un formulario de vista rápida, ambos llamados «Información».</p>
+      <table class="grid"><thead><tr><th>Pestaña</th><th>Sección</th><th>Contenido</th></tr></thead><tbody>
+        <tr><td rowspan="3">General</td><td>General</td><td>Título del proyecto, Especialidad, Fecha de inicio, Fecha de término, Fecha de presentación inicial</td></tr>
+        <tr><td>(sin título)</td><td>Protocolo inextenso</td></tr>
+        <tr><td>(sin título)</td><td>Fecha de creación (campo oculto)</td></tr>
+        <tr><td>Servicios solicitados</td><td>Servicios solicitados</td><td>Fecha elaboración · subcuadrícula <i>Listados de insumos</i> (producto, cantidad, disponibles)</td></tr>
+        <tr><td rowspan="3">Participantes</td><td>Decanos</td><td>Subcuadrícula de participantes tipo Residente, Becario y Tutor y/o adscrito (usuario y correo)</td></tr>
+        <tr><td>(sin título)</td><td>Subcuadrícula <i>Participantes adicionales</i> (tipo Otro: nombre, mail, cargo)</td></tr>
+        <tr><td>Sujeto de estudio</td><td>Número de pacientes · subcuadrícula de pacientes (consentimiento aprobado, edad, sexo, correo, teléfono) · ¿Enviar aprobación de consentimientos a jefatura? · ¿Revisión completa de consentimientos?</td></tr>
+        <tr><td rowspan="4">Aprobación</td><td>(sin título)</td><td>¿Solicitar aprobación de jefatura? · Aprobación de jefatura · Comentarios</td></tr>
+        <tr><td>(sin título)</td><td>Clave de aprobación de comités · Fecha de aprobación del comité</td></tr>
+        <tr><td>Cierre de proyecto</td><td>Finalizar proyecto</td></tr>
+        <tr><td>Control Notificaciones <span class="tag n">oculta</span></td><td>Fecha reporte semestral · Fecha reporte anual</td></tr>
+        <tr><td>Reportes</td><td>(sin título)</td><td>Subcuadrícula <i>Reportes de investigación</i></td></tr>
+        <tr><td>SLA <span class="tag n">nunca visible</span></td><td>(sin título)</td><td>SLA · KPI SLA (el script no muestra esta pestaña)</td></tr>
+      </tbody></table>
+
+      <h2 id="d-js">4. Script de formulario y seguridad</h2>
+      <p>Biblioteca <code>crm_Proyecto_Academico_JS</code>, función <code>ValidaParticipanteProtocoloAcademico</code> en el evento <b>OnLoad</b> (modificada por última vez el 26/06/2025).</p>
+      <table class="grid"><thead><tr><th>Rol del usuario</th><th>Comportamiento al abrir un proyecto</th></tr></thead><tbody>
+        <tr><td>APEC-Jefatura de investigación<br>APEC-Asistente de jefatura de investigación</td><td>Ve las 5 pestañas (General, Servicios, Participantes, Aprobación, Reportes) aunque también tenga un rol de médico.</td></tr>
+        <tr><td>APEC-Médico Proyecto académico<br>APEC-Médico Proyecto industria</td><td>Se consulta <code>crm_participante</code> buscando un registro con su usuario en <i>Participante</i> y este proyecto. <b>Si es participante:</b> ve las 5 pestañas. <b>Si no lo es:</b> aparece la alerta «No forma parte de los participantes de este protocolo por lo que no tiene permisos para ingresar» y el formulario se cierra.</td></tr>
+        <tr><td>Cualquier otro rol</td><td>Ve las 5 pestañas.</td></tr>
+      </tbody></table>
+      <p style="font-size:13px;color:var(--ink2)">Es un control solo de interfaz: no impide leer el registro desde vistas, búsqueda avanzada, exportación ni la API. La pestaña SLA nunca se muestra.</p>
+
+      <h2 id="d-rn">5. Reglas de negocio (ámbito: todos los formularios)</h2>
+      <table class="grid"><thead><tr><th>Regla</th><th>Condición</th><th>Si se cumple</th><th>Si no</th></tr></thead><tbody>
+        <tr><td><b>RN-Academico-01</b><br>Requerir comentarios</td><td>Aprobación de jefatura = <b>No</b></td><td>Comentarios <b>obligatorio</b></td><td>Comentarios no obligatorio</td></tr>
+        <tr><td><b>RN-Academico-02</b><br>Mostrar aprobación</td><td>¿Solicitar aprobación de jefatura? = <b>Si</b></td><td>Muestra <i>Aprobación de jefatura</i></td><td>La oculta</td></tr>
+        <tr><td><b>RN-Academico-03</b><br>Mostrar revisión</td><td>Estatus = <b>Aprobado</b></td><td>Muestra <i>¿Enviar aprobación de consentimientos a jefatura?</i> y <i>¿Revisión completa de consentimientos?</i></td><td>Las oculta</td></tr>
+        <tr><td><b>RN-Academico-04</b><br>Mostrar fecha</td><td>Clave de aprobación de comités <b>contiene datos</b></td><td>Muestra y hace obligatoria <i>Fecha aprobación comité</i>; hace obligatorias <i>Fecha inicio</i> y <i>Fecha término</i>; muestra <i>Finalizar proyecto</i></td><td>Oculta Fecha aprobación comité y Finalizar; quita la obligatoriedad de las 3 fechas</td></tr>
+      </tbody></table>
+
+      <h2 id="d-wf">6. Flujos de trabajo clásicos (todos activos, ámbito Organización)</h2>
+      <table class="grid"><thead><tr><th>Flujo</th><th>Se dispara</th><th>Condición</th><th>Acciones</th><th>Correo</th></tr></thead><tbody>
+        <tr><td><b>WF-88</b> Notificación solicitud de aprobación</td><td>En tiempo real, al cambiar <i>¿Solicitar aprobación de jefatura?</i></td><td>= Si</td><td>Estatus → <b>Pendiente aprobación jefatura</b></td><td>De: Comunicación APEC · Para: <b>Jefatura de investigación</b> (jefatura) · Asunto: «Notificación solicitud de aprobación de proyecto a jefatura.» · Incluye propietario, folio, título y vínculo.</td></tr>
+        <tr><td><b>WF-86</b> Respuesta de aprobación jefatura</td><td>En tiempo real, al cambiar <i>Aprobación de jefatura</i></td><td>= Si<br><br>= No</td><td><b>Si:</b> estatus → <b>Pendiente aprobación de comités</b><br><br><b>No:</b> estatus → <b>Rechazado por jefatura</b>; después borra <i>¿Solicitar?</i>, <i>Aprobación de jefatura</i> y <i>Comentarios</i></td><td>De: Comunicación APEC · Para: <b>propietario</b> · Asunto: «Resultado de la solicitud de aprobación del proyecto.» · Si: «ha sido Aprobada por Jefatura de investigación y se encuentra en proceso de asignación de Clave Aprobación de Comités». No: «ha sido Rechazada… con los siguientes comentarios».</td></tr>
+        <tr><td><b>WF-85</b> Actualiza estatus Aprobado</td><td>En tiempo real, al cambiar <i>Clave de aprobación de comités</i></td><td>Aprobación de jefatura = Si</td><td>Estatus → <b>Aprobado</b></td><td>De: Comunicación APEC · Para: <b>propietario</b> y <b>quien modificó</b> · Asunto: «Notificación proyecto aprobado.» · «ha sido Aprobado por comité con clave…»</td></tr>
+        <tr><td><b>WF-87</b> Calcular fechas de reportes</td><td>En segundo plano, al crear y al cambiar <i>Fecha aprobación comité</i></td><td>Fecha aprobación comité contiene datos</td><td>Fecha reporte semestral = aprobación + <b>5 meses + 15 días</b><br>Fecha reporte anual = aprobación + <b>11 meses + 15 días</b></td><td>—</td></tr>
+        <tr><td><b>WF-90</b> Notificación de jefatura para revisar consentimientos</td><td>En tiempo real, al cambiar <i>¿Enviar aprobación de consentimientos a jefatura?</i></td><td>= Si</td><td>Solo envía correo; no cambia el estatus</td><td>De: Comunicación APEC · Para: <b>Jefatura de investigación, Coordinación académica, Coordinación de enseñanza</b> · Asunto: «Notificación revision de consentimientos del proyecto académico.»</td></tr>
+        <tr><td><b>WF-89</b> Cierre de proyecto</td><td>En tiempo real, al cambiar <i>Finalizar proyecto</i></td><td>= Si</td><td>Estado → <b>Inactivo</b>, estatus → <b>Proyecto finalizado</b> (el registro queda de solo lectura)</td><td>De y Para: <b>Administrador del CRM</b> · Asunto: «Notificación de proyecto finalizado.»</td></tr>
+      </tbody></table>
+
+      <h2 id="d-pa">7. Flujos de Power Automate relacionados</h2>
+      <table class="grid"><thead><tr><th>Flujo</th><th>Estado</th><th>Disparador</th><th>Qué hace</th></tr></thead><tbody>
+        <tr><td><b>PA-Protocoloacademico-Notificación de consentimientos revisados</b></td><td><span class="tag g">Activado</span></td><td>Cambio de <i>¿Revisión completa de consentimientos?</i> en el proyecto</td><td>Si = Si: busca los participantes del proyecto y envía a cada usuario participante el correo «Respuesta de revisión de consentimientos».</td></tr>
+        <tr><td><b>PA-ProtocoloAcadémico.NotificacionesReportes</b></td><td><span class="tag y">Borrador</span></td><td>Diario, 05:15 UTC</td><td>Diseñado para enviar «Notificación de reporte semestral» y anual a residentes, becarios y tutores cuando la fecha de hoy coincida con las fechas calculadas por WF-87. <b>No está activo</b>, así que hoy no se envía ningún recordatorio de reportes.</td></tr>
+        <tr><td><b>PA-Cita.ProtocolosRestaInsumos</b></td><td><span class="tag g">Activado</span></td><td>Cita: cambio de estatus de cita a 2</td><td>Si la cita está ligada a un proyecto académico, resta 1 a <i>Disponibles</i> del insumo del listado (o del proyecto de industria).</td></tr>
+        <tr><td><b>PA-Cita.ProtocolosRegresaInsumos</b></td><td><span class="tag g">Activado</span></td><td>Cita: cambio de estatus de cita a 3</td><td>Regresa 1 a <i>Disponibles</i> del insumo.</td></tr>
+        <tr><td><b>PA_Estudios_ProtocolosRestaEstudios</b> / <b>RegresaEstudios</b></td><td><span class="tag g">Activado</span></td><td>Cita: estatus 2 / 3</td><td>Por cada orden de estudios de la cita, resta o regresa disponibles en el listado de insumos del protocolo.</td></tr>
+        <tr><td><b>PA_Medicamento_ProtocolosRestaMedicamentos</b> / <b>RegresaMedicamentos</b></td><td><span class="tag g">Activado</span></td><td>Cita: estatus 2 / 3</td><td>Igual que estudios, para los medicamentos de la cita.</td></tr>
+        <tr><td><b>PA-Nota05.RestaInsumosProtocolo</b></td><td><span class="tag g">Activado</span></td><td>Preoperatoria refractiva: <i>Cierre</i> = Sí</td><td>Resta disponibles del procedimiento y de los insumos fuera de paquete del protocolo de la cita.</td></tr>
+        <tr><td><b>PA-Nota08.RestaInsumosProtocolo</b></td><td><span class="tag g">Activado</span></td><td>Preoperatoria: <i>Cierre</i> = Sí</td><td>Resta disponibles por cada detalle de cirugía y sus insumos adicionales.</td></tr>
+      </tbody></table>
+
+      <h2 id="d-rel">8. Tablas relacionadas</h2>
+      <h3>Participante (<code>crm_participante</code>) · 2,389 registros</h3>
+      <table class="grid"><thead><tr><th>Campo</th><th>Nombre lógico</th><th>Tipo</th><th>Notas</th></tr></thead><tbody>
+        <tr><td>Nombre</td><td><code>crm_name</code></td><td>Texto</td><td></td></tr>
+        <tr><td>Proyecto académico</td><td><code>crm_academico_id</code></td><td>Búsqueda → Proyecto académico</td><td>Al borrar el proyecto se quita el vínculo</td></tr>
+        <tr><td>Proyecto de industria</td><td><code>crm_proyecto_id</code></td><td>Búsqueda → Proyecto de industria</td><td>Misma tabla sirve para ambos tipos de proyecto</td></tr>
+        <tr><td>Tipo participante académico</td><td><code>crm_tipo</code></td><td>Opciones</td><td>1 Residente · 2 Becario · 3 Tutor y/o adscrito · 4 Paciente · 5 Otro</td></tr>
+        <tr><td>Tipo participante industria</td><td><code>crm_tipo_industria</code></td><td>Opciones</td><td>1 Investigador principal · 2 Subinvestigador · 4 Apoyo técnico · 3 Paciente</td></tr>
+        <tr><td>Participante</td><td><code>crm_participante_id</code></td><td>Búsqueda → Usuario</td><td>Usado por el script de acceso y por las notificaciones</td></tr>
+        <tr><td>Paciente</td><td><code>crm_paciente_id</code></td><td>Búsqueda → Paciente (contacto)</td><td></td></tr>
+        <tr><td>Consentimiento aprobado</td><td><code>crm_aprobado</code></td><td>Sí/No</td><td>No existe un valor «Rechazado»</td></tr>
+        <tr><td>Consentimiento</td><td><code>crm_consentimiento</code></td><td>Archivo</td><td>Etiqueta en CRM: «Consentiemiento»</td></tr>
+        <tr><td>Nombre otro participante · Mail · Cargo en el proyecto</td><td><code>crm_nombre_participante</code> · <code>crm_mail</code> · <code>crm_cargo</code></td><td>Texto</td><td>Para tipo «Otro»</td></tr>
+      </tbody></table>
+      <h3>Listado de insumo (<code>crm_listado_insumo</code>) · 701 registros</h3>
+      <p>Campos obligatorios: <b>Nombre del insumo</b> (producto), <b>Cantidad</b>, <b>Categoría</b>, <b>Jerarquía</b>, <b>Subcategoría 1</b>, <b>Subcategoría 2</b>. También tiene Disponibles, Back Cantidad, Especialidad, Cita, Paciente, Número de expediente, Proyecto académico y Proyecto de industria. <i>Disponibles</i> lo mantienen los flujos de la sección 7.</p>
+      <h3>Reporte de investigación (<code>crm_reporte_investigacion</code>) · 0 registros</h3>
+      <p>Tipo de reporte (<b>obligatorio</b>: Semestral, Anual, Cierre) · % Avance del proyecto · Avance en objetivo principal, objetivos generales, metodología, análisis de datos y manuscrito · Escrutinio, Fallas escrutinio, Reclutados, En estudio, Completados, Retiros, Retiró consentimiento · Evento adverso, Muerte, Descripción del EAS, Resuelto (Sí/No) · Enmienda versión, Fecha aprobación, Carta consentimiento versión, Fecha notificación al comité · Iniciales sujetos, Nombre del capturista, Fecha y hora de captura, Otra información importante, Otros.</p>
+      <h3>Otras relaciones del proyecto</h3>
+      <p>Especialidad (<code>crm_especialidad</code>, obligatoria) · Cliente (<code>account</code>, no está en el formulario) · Cotizaciones (<code>crm_cotizacion.crm_protocolo_academico_id</code>) · Citas (<code>appointment.crm_proyecto_academico_id</code>) · actividades, correos y ubicaciones de documentos de SharePoint. No tiene notas habilitadas ni auditoría activa.</p>
+
+      <h2 id="d-vistas">9. Vistas</h2>
+      <table class="grid"><thead><tr><th>Vista</th><th>Tipo</th></tr></thead><tbody>
+        <tr><td>Proyectos de investigación académicos activo</td><td>Pública (predeterminada)</td></tr>
+        <tr><td>Proyectos académicos por estatus</td><td>Pública</td></tr>
+        <tr><td>Proyectos de investigación académicos inactivo</td><td>Pública</td></tr>
+        <tr><td>Mis Proyectos de investigación académicos</td><td>Personal del sistema</td></tr>
+        <tr><td>Búsqueda rápida de Proyectos de investigación académicos activos</td><td>Búsqueda rápida</td></tr>
+        <tr><td>Vista de búsqueda avanzada · Vista de búsqueda · Vista asociada</td><td>Sistema</td></tr>
+      </tbody></table>
+
+      <h2 id="d-datos">10. Datos actuales</h2>
+      <div class="kpis">
+        <div class="kpi"><b>100</b><span>Proyecto finalizado</span></div>
+        <div class="kpi"><b>55</b><span>Aprobado</span></div>
+        <div class="kpi"><b>6</b><span>Pendiente aprobación jefatura</span></div>
+        <div class="kpi"><b>4</b><span>Captura</span></div>
+        <div class="kpi"><b>0</b><span>Pendiente aprobación de comités · Rechazado · Vencido</span></div>
+      </div>
+      <p>Participantes ligados a proyectos académicos: 1,280 pacientes · 137 tutores y/o adscritos · 78 residentes · 62 becarios · 56 otros. El folio es autonumérico con formato <code>INV-ACA-{6 dígitos}</code>; el último es INV-ACA-000167.</p>
+
+      <h2 id="d-obs">11. Hallazgos del funcionamiento actual</h2>
+      <ul class="obs">
+        <li><span class="tag r">Brecha</span> El estatus <b>Vencido</b> existe, pero ningún flujo lo asigna y no hay ningún campo de vigencia. Hoy no hay proyectos vencidos.</li>
+        <li><span class="tag r">Brecha</span> Los <b>recordatorios de reportes</b> semestral y anual no se envían: WF-87 calcula las fechas, pero el flujo que notifica está en <i>Borrador</i>, y su primera condición está incompleta.</li>
+        <li><span class="tag r">Brecha</span> <b>Reportes de investigación</b> no se usan: hay 0 registros, ni siquiera de proyectos finalizados.</li>
+        <li><span class="tag y">Revisar</span> WF-89 (cierre) dice «notifica al jefe», pero el correo se envía a <b>Administrador del CRM</b>.</li>
+        <li><span class="tag y">Revisar</span> Los destinatarios de jefatura están <b>fijos en los flujos</b> (jefatura de investigación; además dos coordinaciones en WF-90). Cambiar a quién llega la notificación, por ejemplo a la responsable de comités, requiere editar cada flujo.</li>
+        <li><span class="tag y">Revisar</span> No hay <b>campo de tutor</b> en el proyecto: el tutor solo existe como participante de tipo «Tutor y/o adscrito», y no hay una regla que obligue a capturarlo.</li>
+        <li><span class="tag y">Revisar</span> El consentimiento del paciente es solo Sí/No (<code>crm_aprobado</code>): no hay estado <b>Rechazado</b> ni conteo de rechazos.</li>
+        <li><span class="tag y">Revisar</span> No hay <b>cancelación</b> ni motivo de cancelación o baja; la única salida es «Finalizar proyecto».</li>
+        <li><span class="tag y">Revisar</span> No hay re-aprobación ni ampliación de vigencia: al finalizar, el proyecto queda inactivo y no se puede ampliar.</li>
+        <li><span class="tag n">Nota</span> La sección «Decanos» muestra en realidad residentes, becarios y tutores.</li>
+        <li><span class="tag n">Nota</span> El script de acceso es solo de interfaz (ver sección 4). La pestaña SLA está configurada, pero nunca se muestra.</li>
+        <li><span class="tag n">Nota</span> Tras un rechazo de jefatura, WF-86 borra la solicitud y los comentarios, así que el motivo del rechazo solo queda en el correo enviado.</li>
+        <li><span class="tag n">Nota</span> «Pendiente aprobación de comités» tiene 0 registros. Es probable que la clave de comité se capture en el mismo momento que la aprobación de jefatura, o que algunos estatus se hayan cambiado a mano.</li>
+      </ul>
+    </div>
+  </main>
+</div>
+
+<div class="blocker" id="blocker" role="alertdialog" aria-modal="true" aria-labelledby="blkT">
+  <div class="dialog">
+    <h2 id="blkT">Mensaje de la página</h2>
+    <p>No forma parte de los participantes de este protocolo por lo que no tiene permisos para ingresar</p>
+    <p style="font-size:12px">Simulación del script <code>ValidaParticipanteProtocoloAcademico</code>: después de esta alerta, el formulario se cierra.</p>
+    <div style="text-align:right"><button class="btn pri" id="blkOk">Aceptar</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const ESPEC = ['Baja visión','Check up oftalmológico','Cornea','Ecografía','Enfermedades inflamatorias y uveitis','Estrabismo','Genética','Glaucoma','Neuroftalmología','Oculoplastica orbita','Oftalmología Integral','Oftalmopediatria','Retina','Retina pediátrica','Segmento anterior','Tele Oftalmología','Trauma','Valoración Preoperatoria'];
+const STATUS = {1:'Captura',100000000:'Pendiente aprobación jefatura',100000001:'Pendiente aprobación de comités',100000002:'Aprobado',100000003:'Vencido',100000004:'Rechazado por jefatura',2:'Proyecto finalizado'};
+const FLOW = [1,100000000,100000001,100000002,2];
+const FIELDS = ['crm_name','crm_departamento_id','crm_fecha_inicio','crm_fecha_termino','crm_presentacion','crm_inextenso','crm_fecha_elaboracin','crm_numero_pacientes','crm_notificacion','crm_consentimientos_aprobados','crm_solicitar','crm_aprobacion_jefatura','crm_comentarios','crm_clave_apec','crm_fecha_aprobacion_comite','crm_finalizar','crm_fecha_reporte_semestre','crm_fecha_reporte_anual'];
+const OWNER = 'Dr. Usuario de ejemplo';
+
+ESPEC.forEach(e => { const o = document.createElement('option'); o.value = e; o.textContent = e; $('#crm_departamento_id').appendChild(o); });
+
+let rec, saved, insumos;
+function fresh(quiet){
+  rec = {folio:null, statecode:0, statuscode:1, created:false, ref:null};
+  FIELDS.forEach(f => rec[f] = '');
+  saved = {...rec};
+  insumos = []; // un proyecto nuevo no tiene listados de insumos
+  $('#log').innerHTML = '';
+  clearNotifs();
+  render(); applyRules(); renderGrids();
+  if (quiet) return;
+  logEv('js','Formulario cargado', 'OnLoad · ValidaParticipanteProtocoloAcademico');
+  runAccess();
+}
+
+/* ---------- rendering ---------- */
+function initials(n){ const w = n.replace(/^(Dra?\.)\s+/,'').split(/\s+/).filter(x => x.length > 2); return ((w[0]||'?')[0] + (w[1] ? w[1][0] : '')).toUpperCase(); }
+function syncLookup(){ const v = rec.crm_departamento_id; $('#lkEsp').classList.toggle('has', !!v); $('#lkName').textContent = v || ''; }
+function autoGrow(){ const t = $('#crm_inextenso'); t.style.height = 'auto'; t.style.height = Math.max(40, t.scrollHeight + 2) + 'px'; }
+function render(){
+  FIELDS.forEach(f => { const el = $('#'+f); if (el) el.value = rec[f] ?? ''; });
+  $('#hTitle').textContent = rec.crm_name || 'Nuevo Proyecto académico';
+  $('#hFolio').textContent = rec.folio || '—';
+  $('#hStatus').textContent = STATUS[rec.statuscode];
+  const own = rec.owner || OWNER;
+  $('#hOwner').textContent = own;
+  $('#hAv').textContent = initials(own);
+  $('#hSave').textContent = rec.created ? ': Guardado' : '';
+  const ro = rec.statecode === 1;
+  FIELDS.forEach(f => { const el = $('#'+f); if (!el || f.startsWith('crm_fecha_reporte')) return;
+    if (el.tagName === 'SELECT') el.disabled = ro; else el.readOnly = ro; });
+  syncLookup(); $('#lkEsp').classList.toggle('ro', ro); autoGrow();
+  $('#bSave').disabled = ro;
+  const sf = $('#sflow'); sf.innerHTML = '';
+  const seq = rec.statuscode===100000004 ? [1,100000000,100000004] : FLOW;
+  seq.forEach((s,i) => { if (i) sf.insertAdjacentHTML('beforeend','<i>›</i>');
+    sf.insertAdjacentHTML('beforeend', `<span class="${s===rec.statuscode?'on':''}">${STATUS[s]}</span>`); });
+}
+function renderGrids(){
+  const ro = rec.statecode === 1;
+  $('#gInsumos').innerHTML = insumos.length ? insumos.map((r,i)=>`<tr><td class="cb"><span class="rc"></span></td><td><a href="#" onclick="return false">${r.p}</a></td><td class="n">${r.c}</td><td class="n">${r.d}</td><td class="po"></td><td class="techonly sim"><button class="btn" data-ins="${i}" data-op="-1" ${ro?'disabled':''} title="Simula: cita del protocolo pasa a estatus 2">Cita atendida</button> <button class="btn" data-ins="${i}" data-op="1" ${ro?'disabled':''} title="Simula: cita del protocolo pasa a estatus 3">Cita revertida</button></td></tr>`).join('')
+    : `<tr class="sgempty"><td colspan="6"><div class="eic"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><g fill="#fff"><rect x="0" y="0" width="20" height="13" rx="2"/><rect x="22" y="0" width="20" height="13" rx="2"/><rect x="44" y="0" width="20" height="13" rx="2"/><rect x="0" y="15" width="20" height="13"/><rect x="22" y="15" width="20" height="13"/><rect x="44" y="15" width="20" height="13"/><rect x="0" y="30" width="20" height="14" rx="2"/><rect x="22" y="30" width="20" height="14"/><rect x="44" y="30" width="20" height="14" rx="2"/></g></svg></div>No se encontró nada para mostrar aquí</td></tr>`;
+  $('#insCount').textContent = 'Filas: ' + insumos.length;
+  $('#insNew').disabled = $('#insAdd').disabled = ro;
+  $('#gPart').innerHTML = [
+    ['Tutor y/o adscrito','Dra. Tutora de ejemplo','tutora@ejemplo.mx'],
+    ['Residente','Dr. Residente de ejemplo','residente@ejemplo.mx'],
+    ['Becario','Dra. Becaria de ejemplo','becaria@ejemplo.mx'],
+  ].map(r=>`<tr><td>${r[0]}</td><td><a href="#">${r[1]}</a></td><td>${r[2]}</td><td>Activo</td></tr>`).join('');
+  $('#gAdic').innerHTML = `<tr><td>Colaborador externo de ejemplo</td><td>externo@ejemplo.mx</td><td>Estadístico</td><td>Activo</td></tr>`;
+  $('#gPac').innerHTML = [
+    ['Sí','Paciente de ejemplo 1','54','Femenino'],['No','Paciente de ejemplo 2','61','Masculino'],['Sí','Paciente de ejemplo 3','47','Femenino']
+  ].map(r=>`<tr><td><span class="pill ${r[0]==='Sí'?'g':''}">${r[0]}</span></td><td><a href="#">${r[1]}</a></td><td>${r[2]}</td><td>${r[3]}</td><td>—</td><td>—</td></tr>`).join('');
+}
+
+/* ---------- business rules (client) ---------- */
+function show(f,on){ $(`.f[data-f="${f}"]`).classList.toggle('hide',!on); }
+function req(f,on){ $(`.f[data-f="${f}"]`).classList.toggle('required',on); }
+function applyRules(){
+  // RN-01
+  req('crm_comentarios', rec.crm_aprobacion_jefatura === '0');
+  // RN-02
+  show('crm_aprobacion_jefatura', rec.crm_solicitar === '1');
+  // RN-03
+  const ap = rec.statuscode === 100000002;
+  show('crm_notificacion', ap); show('crm_consentimientos_aprobados', ap);
+  // RN-04
+  const k = !!rec.crm_clave_apec;
+  show('crm_fecha_aprobacion_comite', k); req('crm_fecha_aprobacion_comite', k);
+  req('crm_fecha_inicio', k); req('crm_fecha_termino', k);
+  show('crm_finalizar', k);
+}
+
+/* ---------- access script ---------- */
+const MAIN_TABS = ['general','servicios','participantes','aprobacion','reportes'];
+function setTabsVisible(on){
+  $$('#tabs button[data-tab]').forEach(b => { const t = b.dataset.tab; b.classList.toggle('hiddenTab', t==='sla' || !on || !MAIN_TABS.includes(t)); });
+  $('#tabBodies').classList.toggle('hidden', !on);
+}
+function runAccess(){
+  const r = $('#role').value;
+  if (r === 'medico_no'){
+    setTabsVisible(false);
+    logEv('js','Acceso denegado','El usuario tiene rol de médico, no es de jefatura y no aparece como participante del proyecto → alerta y cierre del formulario.');
+    $('#blocker').classList.add('on');
+  } else {
+    setTabsVisible(true);
+    const why = r==='medico_si' ? 'Rol médico y es participante → se muestran las 5 pestañas.' : (r==='otro' ? 'Rol sin restricción → se muestran las 5 pestañas.' : 'Rol de jefatura → se muestran las 5 pestañas sin validar participación.');
+    logEv('js','Pestañas visibles', why);
+  }
+}
+
+/* ---------- workflows (server, on save) ---------- */
+function addMonthsDays(iso, m, d){
+  const [y,mo,da] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, mo-1+m, da)); dt.setUTCDate(dt.getUTCDate()+d);
+  return dt.toISOString().slice(0,10);
+}
+function fmt(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; }
+function mail(from,to,subj,body){ return `<div class="mail"><div><b>De:</b> ${from}</div><div><b>Para:</b> ${to}</div><div><b>Asunto:</b> ${subj}</div><div style="margin-top:3px;color:var(--ink)">${body}</div></div>`; }
+function setStatus(s, st){ const prev = STATUS[rec.statuscode]; rec.statuscode = s; if (st!==undefined) rec.statecode = st; return `Estatus: ${prev} → <b>${STATUS[s]}</b>`; }
+
+function validate(){
+  let ok = true;
+  $$('.f').forEach(f => f.classList.remove('invalid'));
+  $$('.f.required').forEach(f => {
+    if (f.classList.contains('hide')) return;
+    const id = f.dataset.f; if (!rec[id]) { f.classList.add('invalid'); ok = false; }
+  });
+  return ok;
+}
+function save(){
+  if (rec.statecode === 1) return;
+  readAll();
+  applyRules();
+  if (!validate()){
+    notify('err','No se puede guardar: hay campos obligatorios sin capturar (marcados en rojo). Revisa todas las pestañas.');
+    const first = $('.f.invalid'); if (first){ const body = first.closest('[data-body]'); openTab(body.dataset.body); }
+    return;
+  }
+  clearNotifs();
+  const ch = f => rec[f] !== saved[f];
+  const isCreate = !rec.created;
+  if (isCreate){ rec.created = true; rec.folio = 'INV-ACA-'+String(120+DATA.length).padStart(6,'0'); logEv('wf','Registro creado', `Folio autonumérico asignado: <b>${rec.folio}</b> · estatus inicial <b>Captura</b>`); }
+
+  // WF-88
+  if (ch('crm_solicitar') && rec.crm_solicitar === '1'){
+    const s = setStatus(100000000);
+    logEv('wf','WF-88 · Notificación solicitud de aprobación', s + mail('Comunicación APEC','Jefatura de investigación','Notificación solicitud de aprobación de proyecto a jefatura.',`Estimado (a) Jefe de proyectos: se le notifica que el ${OWNER} está solicitando la revisión y aprobación del proyecto con folio ${rec.folio} que lleva por título ${rec.crm_name}. [vínculo]`));
+  }
+  // WF-86
+  if (ch('crm_aprobacion_jefatura') && rec.crm_aprobacion_jefatura !== ''){
+    if (rec.crm_aprobacion_jefatura === '1'){
+      const s = setStatus(100000001);
+      logEv('wf','WF-86 · Respuesta de aprobación jefatura (Sí)', s + mail('Comunicación APEC', OWNER+' (propietario)','Resultado de la solicitud de aprobación del proyecto.',`El proyecto «${rec.crm_name}» ha sido «Aprobada» por «Jefatura de investigación» y se encuentra en proceso de asignación de Clave Aprobación de Comités. [vínculo]`));
+    } else {
+      const s = setStatus(100000004);
+      const com = rec.crm_comentarios;
+      rec.crm_solicitar = ''; rec.crm_aprobacion_jefatura = ''; rec.crm_comentarios = '';
+      logEv('wf','WF-86 · Respuesta de aprobación jefatura (No)', s + mail('Comunicación APEC', OWNER+' (propietario)','Resultado de la solicitud de aprobación del proyecto.',`El proyecto «${rec.crm_name}» ha sido «Rechazada» por «Jefatura de investigación» con los siguientes comentarios: ${com} [vínculo]`) + '<div style="margin-top:4px">Después borra <i>¿Solicitar aprobación?</i>, <i>Aprobación de jefatura</i> y <i>Comentarios</i>.</div>');
+    }
+  }
+  // WF-85
+  if (ch('crm_clave_apec') && rec.crm_clave_apec){
+    if (rec.crm_aprobacion_jefatura === '1' || saved.crm_aprobacion_jefatura === '1'){
+      const s = setStatus(100000002);
+      logEv('wf','WF-85 · Actualiza estatus Aprobado', s + mail('Comunicación APEC', OWNER+' (propietario) y usuario que modificó','Notificación proyecto aprobado.',`El proyecto con folio ${rec.folio} que lleva por título «${rec.crm_name}» ha sido Aprobado por comité con clave «${rec.crm_clave_apec}». [vínculo]`));
+    } else {
+      logEv('wf','WF-85 · sin acción','Se capturó la clave, pero <i>Aprobación de jefatura</i> no es «Si», así que el estatus no cambia.');
+    }
+  }
+  // WF-87 (async)
+  if ((isCreate || ch('crm_fecha_aprobacion_comite')) && rec.crm_fecha_aprobacion_comite){
+    rec.crm_fecha_reporte_semestre = addMonthsDays(rec.crm_fecha_aprobacion_comite,5,15);
+    rec.crm_fecha_reporte_anual = addMonthsDays(rec.crm_fecha_aprobacion_comite,11,15);
+    logEv('wf','WF-87 · Calcular fechas de reportes (segundo plano)', `Aprobación comité ${fmt(rec.crm_fecha_aprobacion_comite)} → semestral <b>${fmt(rec.crm_fecha_reporte_semestre)}</b> (+5 m +15 d), anual <b>${fmt(rec.crm_fecha_reporte_anual)}</b> (+11 m +15 d).<div style="margin-top:3px;color:var(--warn)">El flujo que enviaría los recordatorios en esas fechas está en Borrador.</div>`);
+  }
+  // WF-90
+  if (ch('crm_notificacion') && rec.crm_notificacion === '1'){
+    logEv('wf','WF-90 · Notificación a jefatura para revisar consentimientos', mail('Comunicación APEC','Jefatura de investigación; Coordinación académica; Coordinación de enseñanza','Notificación revision de consentimientos del proyecto académico.',`Se solicita revisar los consentimientos del proyecto «${rec.crm_name}» con folio ${rec.folio}. [vínculo]`));
+  }
+  // PA consentimientos
+  if (ch('crm_consentimientos_aprobados') && rec.crm_consentimientos_aprobados === '1'){
+    logEv('pa','PA · Notificación de consentimientos revisados', 'Envía un correo por participante con usuario:' + mail('Cuenta de conexión del flujo','tutora@ejemplo.mx · residente@ejemplo.mx · becaria@ejemplo.mx (uno por uno)','Respuesta de revisión de consentimientos','Notificación de que jefatura terminó la revisión de consentimientos del proyecto.'));
+  }
+  // WF-89
+  if (ch('crm_finalizar') && rec.crm_finalizar === '1'){
+    const s = setStatus(2, 1);
+    logEv('wf','WF-89 · Cierre de proyecto', s + ' · Estado: <b>Inactivo</b> (solo lectura)' + mail('Administrador del CRM','Administrador del CRM','Notificación de proyecto finalizado.',`El proyecto con folio ${rec.folio} que lleva por título «${rec.crm_name}» se ha finalizado. [vínculo]`));
+    notify('warn','Solo lectura: este registro está inactivo (Proyecto finalizado). El estado no permite modificarlo.');
+  }
+
+  syncToList();
+  saved = {...rec};
+  render(); applyRules(); renderGrids();
+  toast('Registro guardado');
+}
+function readAll(){ FIELDS.forEach(f => { const el = $('#'+f); if (el) rec[f] = el.value; }); }
+
+/* ---------- log/ui helpers ---------- */
+function logEv(kind, title, html){
+  const t = new Date().toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const lab = {wf:'WF',rn:'RN',js:'JS',pa:'PA',err:'!'}[kind];
+  $('#log').insertAdjacentHTML('afterbegin', `<div class="ev ${kind}"><b>${title}</b><span class="t">${lab} · ${t}</span><div>${html||''}</div></div>`);
+}
+function notify(kind,msg){ $('#notifs').innerHTML = `<p class="notif ${kind}">${msg}</p>`; }
+function clearNotifs(){ $('#notifs').innerHTML=''; }
+let tt; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
+function openTab(t){ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); $$('[data-body]').forEach(d=>d.classList.toggle('hidden',d.dataset.body!==t)); requestAnimationFrame(autoGrow); }
+
+/* ---------- events ---------- */
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.tab) openTab(b.dataset.tab); else toast('Relacionados: en el CRM lista las tablas vinculadas (actividades, notas, citas…).'); });
+$('#lkX').addEventListener('click', () => { const s = $('#crm_departamento_id'); s.value = ''; s.dispatchEvent(new Event('change', {bubbles:true})); s.focus(); });
+$('#crm_inextenso').addEventListener('input', autoGrow);
+$('#bTech').addEventListener('click', () => { const on = document.body.classList.toggle('tech'); $('#bTech').classList.toggle('on', on); toast(on ? 'Mostrando nombres técnicos y reglas' : 'Vista igual al CRM'); });
+$('#bSaveClose').addEventListener('click', () => { save(); if (!$('.f.invalid')) mode('list'); });
+$('#bRefresh').addEventListener('click', () => { if (rec.ref!=null) openRecord(rec.ref); else toast('Registro sin guardar'); });
+$$('.fcmd [data-soon]').forEach(b => b.addEventListener('click', () => toast(`«${b.textContent.trim().replace(/\s*⌄$/,'')}» no se simula en el mockup.`)));
+const RN_TRIG = {crm_aprobacion_jefatura:'RN-Academico-01 · Requerir comentarios', crm_solicitar:'RN-Academico-02 · Mostrar aprobación', crm_clave_apec:'RN-Academico-04 · Mostrar fecha'};
+$('#tabBodies').addEventListener('change', e => {
+  const id = e.target.id; if (!FIELDS.includes(id)) return;
+  rec[id] = e.target.value;
+  if (id==='crm_name') $('#hTitle').textContent = rec.crm_name || 'Nuevo Proyecto académico';
+  if (id==='crm_departamento_id') syncLookup();
+  if (rec.created) $('#hSave').textContent = ': No guardado';
+  applyRules();
+  const f = e.target.closest('.f'); if (f && rec[id]) f.classList.remove('invalid');
+  if (RN_TRIG[id]){
+    let d='';
+    if (id==='crm_aprobacion_jefatura') d = rec[id]==='0' ? 'Comentarios ahora es <b>obligatorio</b>.' : 'Comentarios no es obligatorio.';
+    if (id==='crm_solicitar') d = rec[id]==='1' ? 'Se <b>muestra</b> «Aprobación de jefatura».' : 'Se oculta «Aprobación de jefatura».';
+    if (id==='crm_clave_apec') d = rec[id] ? 'Se muestran «Fecha aprobación comité» y «Finalizar proyecto»; Fecha inicio, término y aprobación comité son <b>obligatorias</b>.' : 'Se ocultan Fecha aprobación comité y Finalizar; ya no son obligatorias las fechas.';
+    logEv('rn', RN_TRIG[id], d);
+  }
+});
+$('#gInsumos').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ins]'); if (!b) return;
+  const r = insumos[+b.dataset.ins], op = +b.dataset.op;
+  if (op < 0){
+    if (r.d === 0){ logEv('pa','PA-Cita.ProtocolosRestaInsumos', `«${r.p}»: disponibles ya en 0 → <b>no se descuenta</b> (el flujo no bloquea la cita).`); return; }
+    r.d -= 1; logEv('pa','PA-Cita.ProtocolosRestaInsumos', `Cita del protocolo con estatus 2 → «${r.p}» disponibles ${r.d+1} → <b>${r.d}</b>`);
+  } else {
+    r.d += 1; logEv('pa','PA-Cita.ProtocolosRegresaInsumos', `Cita del protocolo con estatus 3 → «${r.p}» disponibles ${r.d-1} → <b>${r.d}</b> <span style="color:var(--warn)">(no valida el tope de la cantidad autorizada)</span>`);
+  }
+  renderGrids();
+});
+$('#bSave').addEventListener('click', save);
+$('#bReset').addEventListener('click', () => { fresh(); openTab('general'); toast('Simulación reiniciada'); });
+$('#bNew').addEventListener('click', () => { fresh(); openTab('general'); });
+$('#bBack').addEventListener('click', () => mode('list'));
+$('#role').addEventListener('change', () => { $('#blocker').classList.remove('on'); runAccess(); });
+$('#blkOk').addEventListener('click', () => { $('#blocker').classList.remove('on'); notify('err','El formulario se cerró (formContext.ui.close). Cambia el rol simulado para volver a entrar.'); });
+$('#mList').addEventListener('click', () => mode('list'));
+$('#mForm').addEventListener('click', () => mode('form'));
+$('#mDocs').addEventListener('click', () => mode('docs'));
+function mode(m){
+  $('#listMode').classList.toggle('hidden', m!=='list');
+  $('#formMode').classList.toggle('hidden', m!=='form'); $('#docsMode').classList.toggle('hidden', m!=='docs');
+  $('#mList').setAttribute('aria-pressed', m==='list');
+  $('#mForm').setAttribute('aria-pressed', m==='form'); $('#mDocs').setAttribute('aria-pressed', m==='docs');
+  $('#roleBox').style.visibility = m==='form' ? 'visible' : 'hidden';
+  if (m==='list') renderList();
+}
+
+/* ---------- LIST VIEW (datos de prueba ficticios) ---------- */
+const S = {CAP:1, PJ:100000000, PC:100000001, AP:100000002, VE:100000003, RJ:100000004, FIN:2};
+const OTHERS = ['Dra. Investigadora Prueba A','Dr. Investigador Prueba B','Dra. Investigadora Prueba C'];
+const INEXT_FULL = 'Documentos adjuntos\nConsentimiento informado aprobado\nCartas de aprobación de Comités de Ética en Investigación\nPresupuesto\nCuestionario';
+const INEXT_INI = 'Documentos adjuntos\nProtocolo en revisión';
+const INS_CAT = ['Lente intraocular (ejemplo)','Tomografía de coherencia óptica (ejemplo)','Gotas lubricantes (ejemplo)','Campimetría computarizada (ejemplo)','Fotografía de fondo de ojo (ejemplo)'];
+$('#insNew').addEventListener('click', () => {
+  const p = INS_CAT.find(x => !insumos.some(r => r.p === x)) || `Insumo de ejemplo ${insumos.length+1}`;
+  insumos.push({p, c:10, d:10}); renderGrids();
+  logEv('js','Listado de insumo creado', `«${p}» · Cantidad 10 · Disponibles 10 (en el CRM se abre el formulario rápido del listado)`);
+});
+$('#insAdd').addEventListener('click', () => toast('Agregar Listado de insumo: en el CRM abre la búsqueda de listados existentes para vincularlos.'));
+$('#insMore').addEventListener('click', () => toast('Más comandos: Actualizar, Ver en Excel, Exportar…'));
+// [título, clave, creado, inicio, término, presentación, pacientes, estatus, especialidad, mío]
+const DATA = [
+ ['Agudeza visual de bajo contraste tras crosslinking corneal','CO-26-03','2026-03-12T08:14','2026-03-20','2027-03-19','2026-03-02',40,S.AP,'Cornea',1],
+ ['Biomarcadores lagrimales en ojo seco moderado','INV-25-04','2025-06-18T10:22','2025-07-01','2026-12-15','2025-06-02',120,S.AP,'Segmento anterior',0],
+ ['Caracterización por OCT de la capa de fibras nerviosas en miopía alta','RE-25-09','2025-09-03T09:40','2025-09-15','2027-01-31','2025-08-20',85,S.AP,'Retina',0],
+ ['Comparación de dos esquemas antiangiogénicos en edema macular diabético','RE-26-05','2026-05-07T11:05','2026-05-20','2027-05-19','2026-04-28',64,S.AP,'Retina',1],
+ ['Correlación entre presión intraocular nocturna y progresión de glaucoma','INV-24-07','2024-11-21T07:58','2024-12-02','2026-11-30','2024-11-05',150,S.AP,'Glaucoma',0],
+ ['Desempeño de un tamizaje de retinopatía por teleoftalmología','','2026-07-02T12:30','','','2026-06-25',0,S.PJ,'Tele Oftalmología',1],
+ ['Efecto del parche ocular intermitente en ambliopía refractiva','OP-25-06','2025-10-14T06:45','2025-11-03','2026-11-02','2025-10-01',48,S.AP,'Oftalmopediatria',0],
+ ['Eficacia de lubricantes sin conservadores tras cirugía refractiva','','2026-08-26T09:12','','','2026-08-20',0,S.CAP,'Segmento anterior',1],
+ ['Estudio de variantes genéticas en distrofias retinianas hereditarias','GEN-25-02','2025-02-11T13:20','2025-03-01','2027-02-28','2025-01-30',30,S.AP,'Genética',0],
+ ['Evaluación de calidad de vida en pacientes con baja visión rehabilitados','BV-26-02','2026-02-26T10:02','2026-03-09','2027-03-08','2026-02-16',75,S.AP,'Baja visión',0],
+ ['Hallazgos ecográficos en trauma ocular abierto','EC-25-03','2025-04-22T05:37','2025-05-05','2026-05-04','2025-04-10',55,S.AP,'Trauma',0],
+ ['Incidencia de hipertensión ocular tras esteroides intravítreos','RE-24-12','2024-08-30T08:48','2024-09-10','2026-03-09','2024-08-19',90,S.AP,'Retina',1],
+ ['Medición del grosor coroideo en uveítis anterior recurrente','UV-26-01','2026-01-15T09:30','2026-01-26','2027-01-25','2026-01-08',36,S.AP,'Enfermedades inflamatorias y uveitis',0],
+ ['Neuropatía óptica isquémica: factores de riesgo en población de prueba','NEU-25-03','2025-07-08T11:11','2025-07-21','2026-12-31','2025-06-30',42,S.AP,'Neuroftalmología',0],
+ ['Ortoqueratología nocturna para control de miopía infantil','','2026-08-18T07:25','','','2026-08-11',0,S.PJ,'Oftalmopediatria',0],
+ ['Patrones de estrabismo en pacientes con parálisis cerebral','ES-25-04','2025-03-19T12:05','2025-04-01','2026-12-31','2025-03-07',28,S.AP,'Estrabismo',0],
+ ['Prevalencia de ojo seco en usuarios de pantallas','CU-26-02','2026-06-10T06:50','2026-06-15','2027-06-14','2026-06-01',200,S.AP,'Check up oftalmológico',1],
+ ['Reconstrucción palpebral con injerto autólogo: resultados a un año','OC-25-05','2025-05-27T10:44','2025-06-09','2026-06-08','2025-05-15',22,S.AP,'Oculoplastica orbita',0],
+ ['Resultados visuales de lentes intraoculares tóricos en astigmatismo moderado','SA-26-03','2026-04-08T09:18','2026-04-20','2027-04-19','2026-03-30',60,S.AP,'Segmento anterior',0],
+ ['Retinopatía del prematuro: concordancia entre evaluadores','RP-26-01','2026-05-29T08:03','2026-06-08','2027-06-07','2026-05-20',0,S.AP,'Retina pediátrica',0],
+ ['Seguimiento de pacientes con queratoplastia endotelial','','2026-07-28T13:40','','','2026-07-21',0,S.CAP,'Cornea',0],
+ ['Trabeculectomía vs. dispositivo de drenaje: resultados a dos años','GL-26-02','2026-03-30T07:15','2026-04-06','2028-04-05','2026-03-20',50,S.AP,'Glaucoma',0],
+ ['Inteligencia artificial para detectar glaucoma en fotografías de fondo de ojo','','2026-07-28T11:02','','','2026-07-15',0,S.PJ,'Glaucoma',1],
+ ['Valoración preoperatoria estandarizada en adultos mayores','VP-25-01','2025-01-20T09:00','2025-02-03','2026-02-02','2025-01-10',110,S.AP,'Valoración Preoperatoria',0],
+ ['Agujero macular: posición prona vs. libre tras vitrectomía','RE-23-04','2023-03-14T08:20','2023-04-03','2024-04-02','2023-03-01',45,S.FIN,'Retina',0],
+ ['Cambios corneales tras uso prolongado de lentes de contacto','CO-22-02','2022-09-06T10:10','2022-09-19','2023-09-18','2022-08-29',80,S.FIN,'Cornea',1],
+ ['Diplopía postraumática: evolución clínica a seis meses','NEU-23-01','2023-01-25T12:00','2023-02-06','2024-02-05','2023-01-16',26,S.FIN,'Neuroftalmología',0],
+ ['Rehabilitación visual en hemianopsia homónima','BV-23-02','2023-06-12T09:35','2023-06-26','2024-06-25','2023-06-01',18,S.FIN,'Baja visión',0],
+].map((r,i) => ({ i, name:r[0], clave:r[1], created:r[2], ini:r[3], fin:r[4], pres:r[5], pac:r[6], st:r[7], esp:r[8],
+  owner: r[9] ? OWNER : OTHERS[i%3], folio:'INV-ACA-'+String(120+i).padStart(6,'0') }));
+
+const VIEWS = {
+  activo:  {name:'Proyectos de investigación académicos activo', f:r=>r.st!==S.FIN, sort:['name',1]},
+  estatus: {name:'Proyectos académicos por estatus', f:r=>true, sort:['st',1]},
+  inactivo:{name:'Proyectos de investigación académicos inactivo', f:r=>r.st===S.FIN, sort:['name',1]},
+  mis:     {name:'Mis Proyectos de investigación académicos', f:r=>r.owner===OWNER && r.st!==S.FIN, sort:['name',1]},
+};
+const COLS = [
+  ['name','Título del proyecto*'],['clave','Clave de aprobación de comités'],['created','Fecha de creación'],['ini','Fecha inicio'],
+  ['fin','Fecha término'],['pres','Fecha presentación inicial'],['pac','Número de pacientes','num'],['st','Estatus'],
+];
+let view = 'activo', sortK = 'name', sortD = 1, sel = new Set();
+const dts = v => { if(!v) return ''; const [d,t]=v.split('T'); return fmt(d)+' '+t; };
+function stOrder(s){ return [S.CAP,S.PJ,S.PC,S.AP,S.RJ,S.VE,S.FIN].indexOf(s); }
+function renderList(){
+  $('#vName').textContent = VIEWS[view].name + (sortK!==VIEWS[view].sort[0]||sortD!==VIEWS[view].sort[1]||$('#lq').value ? '*' : '');
+  $$('#vMenu button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  $('#lHead').innerHTML = '<th class="cb"><input type="checkbox" id="lAll" aria-label="Seleccionar todo"></th>' + COLS.map(([k,l,c])=>
+    `<th data-k="${k}" class="${c||''}">${l}${sortK===k?`<span class="ar">${sortD>0?'↑':'↓'}</span>`:''}<span class="dd">⌄</span></th>`).join('');
+  const q = $('#lq').value.trim().toLowerCase();
+  const rows = DATA.filter(VIEWS[view].f).filter(r => !q || r.name.toLowerCase().includes(q) || r.clave.toLowerCase().includes(q))
+    .sort((a,b)=>{ let x=a[sortK], y=b[sortK]; if(sortK==='st'){x=stOrder(x);y=stOrder(y);} if(sortK==='pac'){return (x-y)*sortD;}
+      if(x===y) return a.name.localeCompare(b.name,'es'); if(x==='') return 1; if(y==='') return -1; return String(x).localeCompare(String(y),'es')*sortD; });
+  $('#lBody').innerHTML = rows.length ? rows.map(r=>`<tr data-i="${r.i}" class="${sel.has(r.i)?'sel':''}">
+    <td class="cb"><input type="checkbox" data-cb="${r.i}" ${sel.has(r.i)?'checked':''} aria-label="Seleccionar"></td>
+    <td title="${r.name}"><a data-open="${r.i}">${r.name}</a></td><td>${r.clave}</td><td>${dts(r.created)}</td><td>${fmt(r.ini)}</td>
+    <td>${fmt(r.fin)}</td><td>${fmt(r.pres)}</td><td class="num">${r.pac}</td><td>${STATUS[r.st]}</td></tr>`).join('')
+    : `<tr><td colspan="9" class="empty">No se encontraron registros.</td></tr>`;
+  $('#lCount').textContent = `1 - ${rows.length} de ${rows.length} (${sel.size} seleccionados)`;
+  $('#lDel').disabled = sel.size===0;
+}
+$('#lHead').addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]');
+  if (th){ const k=th.dataset.k; if (sortK===k) sortD=-sortD; else {sortK=k; sortD=1;} renderList(); return; }
+  if (e.target.id==='lAll'){ const ids=$$('[data-cb]').map(c=>+c.dataset.cb); if(e.target.checked) ids.forEach(i=>sel.add(i)); else sel.clear(); renderList(); }
+});
+$('#lBody').addEventListener('click', e => {
+  const cb = e.target.closest('[data-cb]'); if (cb){ const i=+cb.dataset.cb; cb.checked?sel.add(i):sel.delete(i); renderList(); return; }
+  const a = e.target.closest('[data-open]'); if (a){ openRecord(+a.dataset.open); return; }
+});
+$('#lBody').addEventListener('dblclick', e => { const tr=e.target.closest('tr[data-i]'); if(tr) openRecord(+tr.dataset.i); });
+$('#lq').addEventListener('input', renderList);
+$('#vBtn').addEventListener('click', e => { e.stopPropagation(); $('#vMenu').classList.toggle('on'); });
+document.addEventListener('click', () => $('#vMenu').classList.remove('on'));
+$('#vMenu').addEventListener('click', e => { const b=e.target.closest('button[data-v]'); if(!b) return; view=b.dataset.v; [sortK,sortD]=VIEWS[view].sort; sel.clear(); $('#lq').value=''; $('#vMenu').classList.remove('on'); renderList(); });
+$('#lNew').addEventListener('click', () => { fresh(); openTab('general'); mode('form'); });
+$('#lRefresh').addEventListener('click', () => { renderList(); toast('Vista actualizada'); });
+$('#lDel').addEventListener('click', () => toast(`En el CRM pediría confirmar la eliminación de ${sel.size} registro(s). En el mockup no se elimina nada.`));
+$('#navAca').addEventListener('click', e => { e.preventDefault(); mode('list'); });
+
+function openRecord(i){
+  const r = DATA[i];
+  fresh(true);
+  Object.assign(rec, {ref:i, created:true, folio:r.folio, crm_name:r.name, crm_departamento_id:r.esp, crm_fecha_inicio:r.ini, crm_fecha_termino:r.fin,
+    crm_presentacion:r.pres, crm_numero_pacientes:String(r.pac), crm_fecha_elaboracin:r.pres, crm_clave_apec:r.clave, statuscode:r.st, statecode:r.st===S.FIN?1:0,
+    owner:r.owner, crm_inextenso: r.clave ? INEXT_FULL : INEXT_INI});
+  if ([S.PJ,S.PC,S.AP,S.FIN].includes(r.st)) rec.crm_solicitar='1';
+  if ([S.PC,S.AP,S.FIN].includes(r.st)) rec.crm_aprobacion_jefatura='1';
+  if (r.clave){ rec.crm_fecha_aprobacion_comite = addMonthsDays(r.ini,0,-7);
+    rec.crm_fecha_reporte_semestre = addMonthsDays(rec.crm_fecha_aprobacion_comite,5,15); rec.crm_fecha_reporte_anual = addMonthsDays(rec.crm_fecha_aprobacion_comite,11,15); }
+  if (r.st===S.FIN) rec.crm_finalizar='1';
+  // los proyectos con clave de comités traen insumos de ejemplo; los de captura, vacío
+  if (r.clave) insumos = INS_CAT.slice(0, 2 + i % 3).map((p,k) => { const c = [20,40,30,10][k]; return {p, c, d: r.st===S.FIN ? 0 : c - (i*3+k*5) % (c/2)}; });
+  saved = {...rec};
+  render(); applyRules(); renderGrids();
+  if (rec.statecode===1) notify('warn','Solo lectura: este registro está inactivo (Proyecto finalizado). El estado no permite modificarlo.');
+  logEv('js','Registro abierto', `${r.folio} · ${STATUS[r.st]}`);
+  runAccess();
+  openTab('general'); mode('form');
+}
+// refleja en la vista lo guardado en el formulario
+function syncToList(){
+  let r = rec.ref!=null ? DATA[rec.ref] : null;
+  if (!r){ r = {i:DATA.length, owner:OWNER, created:new Date().toISOString().slice(0,16)}; DATA.push(r); rec.ref = r.i; }
+  Object.assign(r, {name:rec.crm_name, clave:rec.crm_clave_apec, ini:rec.crm_fecha_inicio, fin:rec.crm_fecha_termino, pres:rec.crm_presentacion,
+    pac:+rec.crm_numero_pacientes||0, st:rec.statuscode, esp:rec.crm_departamento_id, folio:rec.folio});
+}
+
+/* ---------- field dictionary ---------- */
+const DICT = [
+ ['Folio','crm_folio','Texto (20) · autonumérico INV-ACA-{6}','—','Encabezado','Se asigna al crear'],
+ ['Título del proyecto','crm_name','Texto (271)','Obligatorio','General','Campo principal'],
+ ['Especialidad','crm_departamento_id','Búsqueda → Especialidad','Obligatorio','General','Catálogo de 18 especialidades'],
+ ['Fecha inicio','crm_fecha_inicio','Fecha','—','General','Obligatoria si hay clave de comité (RN-04)'],
+ ['Fecha término','crm_fecha_termino','Fecha','—','General','Obligatoria si hay clave de comité (RN-04)'],
+ ['Fecha presentación inicial','crm_presentacion','Fecha','—','General',''],
+ ['Protocolo inextenso','crm_inextenso','Texto largo (4,000)','—','General',''],
+ ['Fecha elaboración','crm_fecha_elaboracin','Fecha','—','Servicios solicitados',''],
+ ['Número de pacientes','crm_numero_pacientes','Entero 0–999','—','Participantes › Sujeto de estudio','No se valida contra los pacientes capturados'],
+ ['¿Enviar aprobación de consentimientos a jefatura?','crm_notificacion','Opciones No/Si','—','Participantes › Sujeto de estudio','Visible solo en Aprobado (RN-03) · Si → WF-90'],
+ ['¿Revisión completa de consentimientos?','crm_consentimientos_aprobados','Opciones No/Si','—','Participantes › Sujeto de estudio','Visible solo en Aprobado (RN-03) · Si → flujo PA'],
+ ['¿Solicitar aprobación de jefatura?','crm_solicitar','Opciones No/Si','—','Aprobación','Si → WF-88 · muestra Aprobación de jefatura (RN-02)'],
+ ['Aprobación de jefatura','crm_aprobacion_jefatura','Opciones No/Si','—','Aprobación','Visible si se solicitó (RN-02) · → WF-86 · No exige comentarios (RN-01)'],
+ ['Comentarios','crm_comentarios','Texto largo (2,000)','—','Aprobación','Obligatorio si la jefatura dice No (RN-01) · se borra al rechazar'],
+ ['Clave de aprobación de comités','crm_clave_apec','Texto (100)','—','Aprobación','→ WF-85 (Aprobado) · activa RN-04'],
+ ['Fecha aprobación comité','crm_fecha_aprobacion_comite','Fecha','—','Aprobación','Visible y obligatoria con clave (RN-04) · → WF-87'],
+ ['Finalizar proyecto','crm_finalizar','Opciones No/Si','—','Aprobación › Cierre de proyecto','Visible con clave (RN-04) · Si → WF-89'],
+ ['Fecha reporte semestral','crm_fecha_reporte_semestre','Fecha','—','Aprobación › Control Notificaciones (oculta)','Calculada por WF-87'],
+ ['Fecha reporte anual','crm_fecha_reporte_anual','Fecha','—','Aprobación › Control Notificaciones (oculta)','Calculada por WF-87'],
+ ['Cliente','crm_cliente_id','Búsqueda → Cliente (account)','—','No está en el formulario',''],
+ ['KPI SLA','crm_kpi_slaid','Búsqueda → Instancia KPI de SLA','—','SLA (nunca visible)',''],
+ ['SLA','slaid','Búsqueda → SLA','—','SLA (nunca visible)','Campo del sistema'],
+ ['Estatus','statuscode','Razón para el estado','—','Encabezado','Ver ciclo de estatus'],
+ ['Estado','statecode','Activo / Inactivo','Sistema','—','Inactivo solo con Proyecto finalizado'],
+ ['Propietario','ownerid','Usuario o equipo','Sistema','Encabezado','Destinatario de WF-85 y WF-86'],
+ ['Fecha de creación','createdon','Fecha y hora','Sistema','General (oculto)',''],
+];
+$('#tFields tbody').innerHTML = DICT.map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td>${r[2]}</td><td>${r[3]==='Obligatorio'?'<span class="tag r">Obligatorio</span>':r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('');
+
+fresh(true);
+mode('list');
+})();
+</script>
+</body>
+</html>
