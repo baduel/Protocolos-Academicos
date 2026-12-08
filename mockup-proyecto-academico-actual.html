@@ -176,7 +176,37 @@ table.sgt{width:calc(100% - 36px);margin:0 18px;border-collapse:collapse;font-si
 .sgt .chev{font-size:11px;color:#616161;font-weight:400}
 .sgt td a{color:#0f6cbd;text-decoration:none}
 .sgt td a:hover{text-decoration:underline}
-.sgt .rc{display:inline-block;width:16px;height:16px;border:1px solid #8a8886;border-radius:50%}
+.sgck{width:16px;height:16px;margin:0;accent-color:#0f6cbd;cursor:pointer;vertical-align:middle}
+.sgt th.cb,.sgt td.cb{padding-left:12px}
+.sgt tbody tr{cursor:default}
+.sgt tbody tr.sel td,.sgt tbody tr.sel:hover td{background:#ebf3fc}
+.sgt td.po .pop{font-size:14px}
+/* pestaña Participantes: dos columnas */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.pgrid.hidden{display:none}
+#formMode .body.wide{grid-template-columns:minmax(0,1fr)}
+.sgw{margin-bottom:16px}
+.sgw .sgfoot{padding-bottom:4px}
+.pgrid .panel{margin:0}
+.pcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.sgtitle{margin-right:auto;font-size:14px;font-weight:600;color:#242424}
+.sgcmd .sgtitle + .sgmeta{margin-right:0}
+.sgscroll{overflow-x:auto}
+.sgscroll.wide table.sgt{min-width:760px}
+.sgscroll table.sgt{width:calc(100% - 36px)}
+.sgt .ell{display:inline-flex;align-items:center;gap:8px;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
+.sgt .ell a{overflow:hidden;text-overflow:ellipsis}
+.sgt td a{text-decoration:underline}
+.pav{width:22px;height:22px;border-radius:50%;background:#5c6b7a;color:#fff;font-size:10px;font-weight:600;display:inline-grid;place-items:center;flex:none}
+@media (max-width:1300px){.pgrid{grid-template-columns:1fr}}
+.sgset{display:inline-flex;align-items:center;gap:4px}
+.sgset.hidden{display:none}
+.sgcmd svg{color:#424242;flex:none}
+.sgfoot{display:flex;gap:18px}
+.dlgt{margin:0 0 12px;font-size:20px;font-weight:600;color:#242424}
+.dlgt.hidden{display:none}
+.dlgbtns{display:flex;justify-content:flex-end;gap:8px}
+.dlgbtns .hidden{display:none}
 .sgt .sim{white-space:nowrap}
 .sgt .sim .btn{padding:3px 8px;font-size:12px}
 .sgempty td{text-align:center;padding:16px 0 30px;border-bottom:1px solid #e0e0e0;font-size:14px}
@@ -185,6 +215,62 @@ table.sgt{width:calc(100% - 36px);margin:0 18px;border-collapse:collapse;font-si
 .techonly{display:none}
 body.tech .techonly{display:revert}
 body.tech .sgcmd .sgmeta{display:inline}
+/* creación rápida (panel lateral) */
+.qcov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none;justify-content:flex-end}
+.qcov.on{display:flex}
+.qc{width:450px;max-width:100%;height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-4px 0 16px rgba(0,0,0,.2);animation:qcin .2s ease-out}
+@keyframes qcin{from{transform:translateX(40px);opacity:.4}to{transform:none;opacity:1}}
+.qc header{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 24px 12px}
+.qc h2{margin:0;font-size:20px;font-weight:600;color:#242424}
+.qcx{background:none;border:0;font-size:18px;cursor:pointer;color:#424242;padding:2px 4px}
+.qcbody{flex:1;overflow:auto;padding:8px 12px 12px}
+.qcbody h4{margin:6px 0 10px;font-size:14px;font-weight:600;color:#242424}
+.qc .f{display:block;padding:0 0 18px;border:0}
+.qc .f label{display:block;color:#242424;font-size:14px;padding:0 0 6px;line-height:20px}
+.qc .f label .star{color:#c50f1f;margin-left:3px;visibility:visible}
+.qc .f .ln{display:none}
+body.tech .qc .f .ln{display:block}
+.qc .f input{width:100%;background:#f5f5f5;border:1px solid transparent;border-radius:4px;padding:5px 12px;min-height:32px;font-size:14px;color:#242424;font-family:inherit}
+.qc .f input:hover{border-color:#d1d1d1}
+.qc .f input:focus{outline:none;border-color:transparent;border-bottom:2px solid #0f6cbd;background:#fff}
+.qc .f input::placeholder{color:#707070}
+.qc .f.invalid input,.qc .f.invalid .lk{border-color:#c50f1f}
+.qc .f .qmsg{color:#c50f1f;font-size:12px;margin-top:4px;display:none}
+.qc .f.invalid .qmsg{display:block}
+.qlk{position:relative}
+.qlk .lk input{background:transparent;border:0;padding-right:34px}
+.qlk .lk input:focus{border-bottom:0;background:transparent}
+.qlk .lk:focus-within{background:#fff;border-bottom:2px solid #0f6cbd}
+.qdd{position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:5;max-height:240px;overflow:auto;display:none;padding:4px 0}
+.qdd.on{display:block}
+.qdd .qh{font-size:12px;color:#616161;padding:6px 12px}
+.qdd button{display:flex;gap:8px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:7px 12px;font-size:14px;cursor:pointer;color:#242424}
+.qdd button:hover,.qdd button.act{background:#f0f0f0}
+.qdd .none{padding:8px 12px;font-size:13px;color:#616161}
+.qc .lk .lkv a{max-width:300px}
+.qaca .lkv a{color:#0f6cbd}
+.qc footer{display:flex;gap:8px;padding:16px 24px;border-top:1px solid #e0e0e0}
+.qbtn{border:1px solid #d1d1d1;background:#fff;border-radius:4px;padding:5px 14px;font-size:14px;font-weight:600;cursor:pointer;color:#242424;min-height:32px}
+.qbtn.pri{background:#0f6cbd;border-color:#0f6cbd;color:#fff}
+.qbtn.pri:hover{background:#115ea3}
+.qc .f.hide{display:none}
+.osel{position:relative}
+.oselb{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f5f5f5;border:1px solid transparent;border-radius:4px;padding:5px 12px;min-height:32px;font-size:14px;color:#242424;cursor:pointer;font-family:inherit;text-align:left}
+.oselb:hover{border-color:#d1d1d1}
+.osel.open .oselb{border:1px solid #242424;border-bottom:2px solid #0f6cbd;background:#f5f5f5}
+.oselb .ph{color:#707070}
+.ochev{font-size:16px;color:#424242;line-height:1}
+.olist{position:absolute;left:0;right:0;top:100%;margin-top:2px;background:#fff;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.18);z-index:6;padding:4px 0;display:none}
+.osel.open .olist{display:block}
+.olist button{display:flex;align-items:center;width:100%;background:none;border:0;text-align:left;padding:9px 12px 9px 40px;font-size:15px;cursor:pointer;color:#242424;position:relative;font-family:inherit}
+.olist button:hover{background:#f0f0f0}
+.olist button.on::before{content:'✓';position:absolute;left:14px;font-size:16px}
+.qc .f.invalid .oselb{border-color:#c50f1f}
+.dlgov{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:50;display:none;align-items:center;justify-content:center}
+.dlgov.on{display:flex}
+.dlg{background:#fff;border-radius:8px;padding:24px;width:420px;max-width:92vw;box-shadow:0 8px 32px rgba(0,0,0,.25)}
+.dlg p{margin:0 0 10px;font-size:14px;color:#242424}
+.dlgsub{font-size:12px;color:#616161;margin-bottom:16px}
 /* modo técnico: muestra nombres lógicos y reglas */
 body.tech #formMode .f .ln{display:block}
 body.tech #formMode .f .rb{display:inline-block}
@@ -467,12 +553,20 @@ table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
             <div class="sg">
               <div class="sgcmd">
                 <span class="sgmeta techonly">Listados de insumos (Proyecto académico) · Vista: Listados de insumos investigación académico · 4 por página</span>
+                <span class="sgset" id="insCmdN">
                 <button type="button" id="insNew"><span class="ic plus">＋</span>Crear Listado de insumo</button>
                 <button type="button" id="insAdd"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="2.5" width="10" height="12" rx="1" fill="none" stroke="currentColor"/><path d="M6 2.5V1.5h4v1M6 8.5l1.5 1.5L10.5 7" fill="none" stroke="currentColor"/></svg>Agregar Listado de ins...</button>
+                </span>
+                <span class="sgset hidden" id="insCmdS">
+                <button type="button" id="insEdit"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12 3 13zM9.5 4l2.5 2.5" fill="none" stroke="currentColor"/></svg>Editar</button>
+                <button type="button" id="insAct"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 1.5h5.5l3 3V14.5H4z M9.5 1.5v3h3" fill="none" stroke="currentColor"/></svg>Activar</button>
+                <button type="button" id="insDeact"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 1.5h5.5l3 3V9 M9.5 1.5v3h3 M8 14.5H4v-13" fill="none" stroke="currentColor"/><circle cx="11.5" cy="12" r="2.5" fill="none" stroke="currentColor"/><path d="M9.8 13.7l3.4-3.4" stroke="currentColor"/></svg>Desactivar</button>
+                <button type="button" id="insDel"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.5h11M6 3.5V2h4v1.5M4 3.5l.7 11h6.6l.7-11M6.5 6v6M9.5 6v6" fill="none" stroke="currentColor"/></svg>Eliminar Listado de ins...</button>
+                </span>
                 <button type="button" class="more" title="Más comandos" id="insMore">⋮</button>
               </div>
               <table class="sgt">
-                <thead><tr><th class="cb"></th><th>Nombre del insumo <span class="sa">↑</span><span class="chev">⌄</span></th><th class="n">Cantidad <span class="chev">⌄</span></th><th class="n">Disponibles <span class="chev">⌄</span></th><th class="po"><span title="Ver registros" class="pop">⧉</span></th><th class="techonly sim">Simular (PA)</th></tr></thead>
+                <thead><tr><th class="cb"><input type="checkbox" class="sgck" id="insAll" aria-label="Seleccionar todos"></th><th>Nombre del insumo <span class="sa">↑</span><span class="chev">⌄</span></th><th class="n">Cantidad <span class="chev">⌄</span></th><th class="n">Disponibles <span class="chev">⌄</span></th><th class="po"><span title="Ver registros" class="pop">⧉</span></th><th class="techonly sim">Simular (PA)</th></tr></thead>
                 <tbody id="gInsumos"></tbody>
               </table>
               <div class="sgfoot" id="insCount">Filas: 0</div>
@@ -482,23 +576,20 @@ table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
         </div>
 
         <!-- PARTICIPANTES -->
-        <div data-body="participantes" class="hidden">
+        <div data-body="participantes" class="hidden pgrid">
+          <div class="pcol">
           <section class="panel">
-            <h3>Decanos</h3>
-            <div class="gridhead"><b>Participantes (Proyecto académico)</b><span class="meta">Vista: Participantes academia · tipo Residente, Becario o Tutor y/o adscrito</span></div>
-            <table class="grid"><thead><tr><th>Tipo participante académico</th><th>Participante (usuario)</th><th>Correo</th><th>Estado</th></tr></thead><tbody id="gPart"></tbody></table>
+            <h3 class="sech">Decanos</h3>
+            <div class="sgw" data-sg="dec"></div>
           </section>
           <section class="panel">
-            <div class="gridhead"><b>Participantes adicionales</b><span class="meta">Vista: Participantes adicionales · tipo Otro</span></div>
-            <table class="grid"><thead><tr><th>Nombre otro participante</th><th>Mail</th><th>Cargo en el proyecto</th><th>Estado</th></tr></thead><tbody id="gAdic"></tbody></table>
+            <div class="sgw" data-sg="adi"></div>
           </section>
+          </div>
           <section class="panel">
-            <h3>Sujeto de estudio</h3>
-            <div class="f" data-f="crm_numero_pacientes"><label>Número de pacientes<span class="star">*</span><span class="ln">crm_numero_pacientes · 0–999</span></label><div><input type="number" min="0" max="999" id="crm_numero_pacientes"></div></div>
-            <div style="margin:10px 0">
-              <div class="gridhead"><b>Participantes (Proyecto académico)</b><span class="meta">Vista: Participantes pacientes · 8 por página</span></div>
-              <table class="grid"><thead><tr><th>Consentimiento aprobado</th><th>Paciente</th><th>Edad</th><th>Sexo</th><th>Correo</th><th>Teléfono</th></tr></thead><tbody id="gPac"></tbody></table>
-            </div>
+            <h3 class="sech">Sujeto de estudio</h3>
+            <div class="f half" data-f="crm_numero_pacientes"><label>Número de pacientes<span class="star">*</span><span class="ln">crm_numero_pacientes · 0–999</span></label><div><input type="number" min="0" max="999" id="crm_numero_pacientes"></div></div>
+            <div class="sgw" data-sg="pac"></div>
             <div class="f" data-f="crm_notificacion"><label>¿Enviar aprobación de consentimientos a jefatura?<span class="star">*</span><span class="rb" title="RN-Academico-03: visible solo con estatus Aprobado">RN-03</span><span class="rb wf" title="WF-90 al cambiar a Sí">WF-90</span><span class="ln">crm_notificacion</span></label><div><select id="crm_notificacion"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
             <div class="f" data-f="crm_consentimientos_aprobados"><label>¿Revisión completa de consentimientos?<span class="star">*</span><span class="rb" title="RN-Academico-03: visible solo con estatus Aprobado">RN-03</span><span class="rb pa" title="Flujo PA al cambiar a Sí">PA</span><span class="ln">crm_consentimientos_aprobados</span></label><div><select id="crm_consentimientos_aprobados"><option value="">---</option><option value="0">No</option><option value="1">Si</option></select></div></div>
           </section>
@@ -692,6 +783,7 @@ table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
 
       <h2 id="d-obs">11. Hallazgos del funcionamiento actual</h2>
       <ul class="obs">
+        <li><span class="tag r">Brecha</span> <b>Pacientes en dos protocolos académicos:</b> el script <code>ValidaPacienteprotocolo</code> (al elegir Paciente en Participante) bloquea a cualquier paciente que ya tenga una participación activa, en este o en otro protocolo. Se pidió que un paciente pueda pertenecer a dos protocolos académicos. El mockup ya simula esa regla: permite un segundo protocolo y bloquea el tercero o un duplicado en el mismo protocolo.</li>
         <li><span class="tag r">Brecha</span> El estatus <b>Vencido</b> existe, pero ningún flujo lo asigna y no hay ningún campo de vigencia. Hoy no hay proyectos vencidos.</li>
         <li><span class="tag r">Brecha</span> Los <b>recordatorios de reportes</b> semestral y anual no se envían: WF-87 calcula las fechas, pero el flujo que notifica está en <i>Borrador</i>, y su primera condición está incompleta.</li>
         <li><span class="tag r">Brecha</span> <b>Reportes de investigación</b> no se usan: hay 0 registros, ni siquiera de proyectos finalizados.</li>
@@ -718,6 +810,45 @@ table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
     <div style="text-align:right"><button class="btn pri" id="blkOk">Aceptar</button></div>
   </div>
 </div>
+<!-- Creación rápida: Listado de insumo -->
+<div class="qcov" id="qcOv">
+  <aside class="qc" role="dialog" aria-labelledby="qcTitle">
+    <header><h2 id="qcTitle">Creación rápida: Listado de insumo</h2><button type="button" class="qcx" id="qcClose" title="Cerrar">✕</button></header>
+    <div class="qcbody" id="qcBody">
+      <h4>Especifique el insumo que requiere</h4>
+      <div class="f qf required" data-q="jer"><label>Jerarquia<span class="star">*</span><span class="ln">crm_jerarquia_id · RN-Listado-03 la establece en VENTAS</span></label><div class="qlk" data-q="jer"></div></div>
+      <div class="f qf required" data-q="cat"><label>Categoria<span class="star">*</span><span class="ln">crm_categoria_id · filtrada por Jerarquia</span></label><div class="qlk" data-q="cat"></div></div>
+      <div class="f qf required" data-q="s1"><label>Subcategoría 1<span class="star">*</span><span class="ln">crm_subcategoria1_id · filtrada por Categoria</span></label><div class="qlk" data-q="s1"></div></div>
+      <div class="f qf required" data-q="s2"><label>Subcategoría 2<span class="star">*</span><span class="ln">crm_subcategoria2_id · filtrada por Subcategoría 1</span></label><div class="qlk" data-q="s2"></div></div>
+      <div class="f qf required" data-q="prod"><label>Nombre del insumo<span class="star">*</span><span class="ln">crm_producto_id · filtrado por Subcategoría 2 · JS ValidaInsumoDuplicado</span></label><div class="qlk" data-q="prod"></div></div>
+      <div class="f qf required" data-q="cant"><label>Cantidad<span class="star">*</span><span class="ln">crm_cantidad · JS seteadisponible</span></label><div><input type="number" id="qcCant" min="0" step="1" placeholder="---"></div></div>
+      <div class="f qf" data-q="aca"><label>Proyecto académico<span class="ln">crm_academico_id · visible por RN-Listado-01</span></label><div><div class="lk has qaca"><span class="lkv"><svg class="lkic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1" fill="none" stroke="currentColor"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor"/></svg><a href="#" id="qcAca" onclick="return false"></a></span><span class="lks" aria-hidden="true">⌕</span></div></div></div>
+      <p class="technote">Ocultos en este formulario: Nombre (<code>crm_name</code>, lo llena <code>pintaNombre</code> al guardar), Disponibles, Back Cantidad, Cita y Proyecto de industria. Paciente se oculta por RN-Listado-01 cuando hay Proyecto académico.</p>
+    </div>
+    <footer><button type="button" class="qbtn pri" id="qcSave">Guardar y cerrar</button><button type="button" class="qbtn" id="qcCancel">Cancelar</button></footer>
+  </aside>
+</div>
+<!-- Creación rápida: Participante -->
+<div class="qcov" id="pqOv">
+  <aside class="qc" role="dialog" aria-labelledby="pqTitle">
+    <header><h2 id="pqTitle">Creación rápida: Participante</h2><button type="button" class="qcx" id="pqClose" title="Cerrar">✕</button></header>
+    <div class="qcbody" id="pqBody">
+      <h4>Ingrese los datos del participante</h4>
+      <div class="f qf required" data-p="tipo"><label>Tipo participante<span class="star">*</span><span class="ln">crm_tipo · RN-Participantes-02 lo muestra y requiere · JS validamedicoparticipante</span></label>
+        <div class="osel" id="pqTipo"><button type="button" class="oselb" id="pqTipoBtn"><span id="pqTipoTxt" class="ph">--Seleccionar--</span><span class="ochev">⌄</span></button><div class="olist" id="pqTipoList"></div></div>
+        <div class="qmsg">Campo obligatorio.</div></div>
+      <div class="f qf hide" data-p="usr"><label>Participante<span class="star">*</span><span class="ln">crm_participante_id → Usuario · RN-Participantes-01</span></label><div class="qlk" data-pl="usr"></div></div>
+      <div class="f qf hide" data-p="pac"><label>Paciente<span class="star">*</span><span class="ln">crm_paciente_id → Contacto · RN-Participantes-01 · JS ValidaPacienteprotocolo</span></label><div class="qlk" data-pl="pac"></div></div>
+      <div class="f qf hide" data-p="nom"><label>Nombre otro participante<span class="star">*</span><span class="ln">crm_nombre_participante · RN-Participantes-01</span></label><div><input id="pqNom" maxlength="100" placeholder="---"></div><div class="qmsg">Campo obligatorio.</div></div>
+      <div class="f qf hide" data-p="cargo"><label>Cargo en el proyecto<span class="star">*</span><span class="ln">crm_cargo · RN-Participantes-01</span></label><div><input id="pqCargo" maxlength="100" placeholder="---"></div><div class="qmsg">Campo obligatorio.</div></div>
+      <div class="f qf hide" data-p="mail"><label>Mail<span class="star">*</span><span class="ln">crm_mail · RN-Participantes-01</span></label><div><input id="pqMail" type="email" maxlength="100" placeholder="---"></div><div class="qmsg">Campo obligatorio.</div></div>
+      <div class="f qf" data-p="aca"><label>Proyecto académico<span class="ln">crm_academico_id · RN-Participantes-04</span></label><div><div class="lk has qaca"><span class="lkv"><svg class="lkic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1" fill="none" stroke="currentColor"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor"/></svg><a href="#" id="pqAca" onclick="return false"></a></span><span class="lks" aria-hidden="true">⌕</span></div></div></div>
+      <p class="technote">Oculto: Tipo participante de industria (<code>crm_tipo_industria</code>, RN-Participantes-02) y Proyecto de industria (RN-Participantes-04). Nombre (<code>crm_name</code>) lo arma el flujo APEC-WF-Participantes-64 al guardar.<br><span class="pill y">Cambio solicitado</span> Un paciente puede pertenecer a <b>dos protocolos académicos</b>. Hoy <code>ValidaPacienteprotocolo</code> bloquea al paciente si tiene cualquier participación activa. En el mockup se permite una segunda y se bloquea la tercera o un duplicado en el mismo protocolo. Prueba con PACIENTE PRUEBA SEIS (1 protocolo) y OCHO (2).</p>
+    </div>
+    <footer><button type="button" class="qbtn pri" id="pqSave">Guardar y cerrar</button><button type="button" class="qbtn" id="pqCancel">Cancelar</button></footer>
+  </aside>
+</div>
+<div class="dlgov" id="dlgOv"><div class="dlg"><h3 id="dlgTitle" class="dlgt"></h3><p id="dlgMsg"></p><div class="dlgsub" id="dlgSub"></div><div class="dlgbtns"><button class="qbtn pri" id="dlgOk">Aceptar</button><button class="qbtn hidden" id="dlgCancel">Cancelar</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -733,7 +864,7 @@ ESPEC.forEach(e => { const o = document.createElement('option'); o.value = e; o.
 
 let rec, saved, insumos;
 function fresh(quiet){
-  rec = {folio:null, statecode:0, statuscode:1, created:false, ref:null};
+  rec = {folio:null, statecode:0, statuscode:1, created:false, ref:null, parts:{dec:[], adi:[], pac:[]}};
   FIELDS.forEach(f => rec[f] = '');
   saved = {...rec};
   insumos = []; // un proyecto nuevo no tiene listados de insumos
@@ -770,19 +901,208 @@ function render(){
 }
 function renderGrids(){
   const ro = rec.statecode === 1;
-  $('#gInsumos').innerHTML = insumos.length ? insumos.map((r,i)=>`<tr><td class="cb"><span class="rc"></span></td><td><a href="#" onclick="return false">${r.p}</a></td><td class="n">${r.c}</td><td class="n">${r.d}</td><td class="po"></td><td class="techonly sim"><button class="btn" data-ins="${i}" data-op="-1" ${ro?'disabled':''} title="Simula: cita del protocolo pasa a estatus 2">Cita atendida</button> <button class="btn" data-ins="${i}" data-op="1" ${ro?'disabled':''} title="Simula: cita del protocolo pasa a estatus 3">Cita revertida</button></td></tr>`).join('')
+  $('#gInsumos').innerHTML = insumos.length ? insumos.map((r,i)=>`<tr class="${r.sel?'sel':''}"><td class="cb"><input type="checkbox" class="sgck" data-isel="${i}" ${r.sel?'checked':''} aria-label="Seleccionar ${r.p}"></td><td><a href="#" onclick="return false">${r.p}</a></td><td class="n">${r.c}</td><td class="n">${r.d}</td><td class="po"><span class="pop" title="Abrir en ventana nueva">⧉</span></td><td class="techonly sim"><button class="btn" data-ins="${i}" data-op="-1" ${ro?'disabled':''} title="Simula: cita del protocolo pasa a estatus 2">Cita atendida</button> <button class="btn" data-ins="${i}" data-op="1" ${ro?'disabled':''} title="Simula: cita del protocolo pasa a estatus 3">Cita revertida</button></td></tr>`).join('')
     : `<tr class="sgempty"><td colspan="6"><div class="eic"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><g fill="#fff"><rect x="0" y="0" width="20" height="13" rx="2"/><rect x="22" y="0" width="20" height="13" rx="2"/><rect x="44" y="0" width="20" height="13" rx="2"/><rect x="0" y="15" width="20" height="13"/><rect x="22" y="15" width="20" height="13"/><rect x="44" y="15" width="20" height="13"/><rect x="0" y="30" width="20" height="14" rx="2"/><rect x="22" y="30" width="20" height="14"/><rect x="44" y="30" width="20" height="14" rx="2"/></g></svg></div>No se encontró nada para mostrar aquí</td></tr>`;
-  $('#insCount').textContent = 'Filas: ' + insumos.length;
+  const nsel = insumos.filter(r => r.sel).length;
+  $('#insCount').innerHTML = `<span>Filas: ${insumos.length}</span>` + (nsel ? `<span>Seleccionados: ${nsel}</span>` : '');
+  $('#insAll').checked = nsel > 0 && nsel === insumos.length;
+  $('#insAll').indeterminate = nsel > 0 && nsel < insumos.length;
+  $('#insCmdN').classList.toggle('hidden', nsel > 0);
+  $('#insCmdS').classList.toggle('hidden', nsel === 0);
   $('#insNew').disabled = $('#insAdd').disabled = ro;
-  $('#gPart').innerHTML = [
-    ['Tutor y/o adscrito','Dra. Tutora de ejemplo','tutora@ejemplo.mx'],
-    ['Residente','Dr. Residente de ejemplo','residente@ejemplo.mx'],
-    ['Becario','Dra. Becaria de ejemplo','becaria@ejemplo.mx'],
-  ].map(r=>`<tr><td>${r[0]}</td><td><a href="#">${r[1]}</a></td><td>${r[2]}</td><td>Activo</td></tr>`).join('');
-  $('#gAdic').innerHTML = `<tr><td>Colaborador externo de ejemplo</td><td>externo@ejemplo.mx</td><td>Estadístico</td><td>Activo</td></tr>`;
-  $('#gPac').innerHTML = [
-    ['Sí','Paciente de ejemplo 1','54','Femenino'],['No','Paciente de ejemplo 2','61','Masculino'],['Sí','Paciente de ejemplo 3','47','Femenino']
-  ].map(r=>`<tr><td><span class="pill ${r[0]==='Sí'?'g':''}">${r[0]}</span></td><td><a href="#">${r[1]}</a></td><td>${r[2]}</td><td>${r[3]}</td><td>—</td><td>—</td></tr>`).join('');
+  $('#insEdit').disabled = nsel !== 1;
+  $('#insDel').disabled = $('#insAct').disabled = $('#insDeact').disabled = ro;
+  Object.keys(SG).forEach(renderSG);
+}
+
+/* ---------- subgrids de participantes (estilo CRM) ---------- */
+const SG = {
+  dec: {ent:'Participante', title:'', view:'Participantes academia · tipo Residente, Becario o Tutor y/o adscrito',
+    cols:[['tipo','Tipo participante a...',{sort:1}],['nom','Participante',{av:1,link:1}],['mail','Correo electrónico p...',{link:1}],['est','Estado']]},
+  adi: {ent:'Participante', title:'Participantes adicionales', view:'Participantes adicionales · tipo Otro',
+    cols:[['nom','Nombre otro participante'],['mail','Mail'],['cargo','Cargo en el proyecto',{sort:1}],['est','Estado']]},
+  pac: {ent:'Participante', title:'', view:'Participantes pacientes · tipo Paciente · 8 por página', wide:1,
+    cols:[['cons','Consentimien...',{sort:1}],['nom','Paciente',{link:1}],['edad','Eda...',{num:1}],['sexo','Sex...',{link:1}],['mail','Correo electróni...',{link:1}],['tel','Teléfono casa (P...',{link:1}],['est','Estado']]},
+};
+const EMPTY_ICON = `<div class="eic"><svg viewBox="0 0 64 44" width="64" height="44" aria-hidden="true"><g fill="#fff"><rect x="0" y="0" width="20" height="13" rx="2"/><rect x="22" y="0" width="20" height="13" rx="2"/><rect x="44" y="0" width="20" height="13" rx="2"/><rect x="0" y="15" width="20" height="13"/><rect x="22" y="15" width="20" height="13"/><rect x="44" y="15" width="20" height="13"/><rect x="0" y="30" width="20" height="14" rx="2"/><rect x="22" y="30" width="20" height="14"/><rect x="44" y="30" width="20" height="14" rx="2"/></g></svg></div>`;
+const SVG_EDIT = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 13l1-3.5L11 2.5l2.5 2.5L6.5 12 3 13zM9.5 4l2.5 2.5" fill="none" stroke="currentColor"/></svg>';
+const SVG_DEL = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3.5h11M6 3.5V2h4v1.5M4 3.5l.7 11h6.6l.7-11M6.5 6v6M9.5 6v6" fill="none" stroke="currentColor"/></svg>';
+const SVG_DEACT = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 1.5h5.5l3 3V9 M9.5 1.5v3h3 M8 14.5H4v-13" fill="none" stroke="currentColor"/><circle cx="11.5" cy="12" r="2.5" fill="none" stroke="currentColor"/><path d="M9.8 13.7l3.4-3.4" stroke="currentColor"/></svg>';
+function renderSG(k){
+  const c = SG[k], rows = (rec.parts && rec.parts[k]) || [], ro = rec.statecode === 1;
+  const nsel = rows.filter(r => r.sel).length, has = rows.length > 0;
+  const cell = (r, [key,, o={}]) => {
+    let v = r[key] ?? '';
+    if (o.av) v = `<span class="pav">${initials(v)}</span><a href="#" onclick="return false">${v}</a>`;
+    else if (o.link && v) v = `<a href="#" onclick="return false">${v}</a>`;
+    return `<td class="${o.num?'n':''}"><span class="ell">${v}</span></td>`;
+  };
+  const host = $(`.sgw[data-sg="${k}"]`);
+  host.innerHTML = `
+    <div class="sgcmd">
+      ${c.title ? `<span class="sgtitle">${c.title}</span>` : ''}
+      <span class="sgmeta techonly">Vista: ${c.view}</span>
+      ${nsel ? `<button type="button" data-sgact="edit" data-k="${k}" ${nsel!==1?'disabled':''}>${SVG_EDIT}Editar</button>
+                <button type="button" data-sgact="deact" data-k="${k}" ${ro?'disabled':''}>${SVG_DEACT}Desactivar</button>
+                <button type="button" data-sgact="del" data-k="${k}" ${ro?'disabled':''}>${SVG_DEL}Eliminar ${c.ent}</button>`
+             : `<button type="button" data-sgact="new" data-k="${k}" ${ro?'disabled':''}><span class="ic plus">＋</span>Crear ${c.ent}</button>`}
+      <button type="button" class="more" title="Más comandos" data-sgact="more">⋮</button>
+    </div>
+    <div class="sgscroll ${c.wide?'wide':''}">
+    <table class="sgt">
+      <thead><tr><th class="cb">${has?`<input type="checkbox" class="sgck" data-sgall="${k}" ${nsel&&nsel===rows.length?'checked':''} aria-label="Seleccionar todos">`:''}</th>${c.cols.map(([,l,o={}])=>`<th class="${o.num?'n':''}">${l}${o.sort?' <span class="sa">↑</span>':''}<span class="chev">⌄</span></th>`).join('')}<th class="po"><span title="Ver registros" class="pop">⧉</span></th></tr></thead>
+      <tbody>${has ? rows.map((r,i)=>`<tr class="${r.sel?'sel':''}" data-row="${i}"><td class="cb"><input type="checkbox" class="sgck" data-sgsel="${k}" data-i="${i}" ${r.sel?'checked':''} aria-label="Seleccionar"></td>${c.cols.map(col=>cell(r,col)).join('')}<td class="po"><span class="pop" title="Abrir en ventana nueva">⧉</span></td></tr>`).join('')
+        : `<tr class="sgempty"><td colspan="${c.cols.length+2}">${EMPTY_ICON}No se encontró nada para mostrar aquí</td></tr>`}</tbody>
+    </table>
+    </div>
+    <div class="sgfoot"><span>Filas: ${rows.length}</span>${nsel?`<span>Seleccionados: ${nsel}</span>`:''}</div>`;
+  const all = host.querySelector('[data-sgall]'); if (all) all.indeterminate = nsel > 0 && nsel < rows.length;
+}
+$('[data-body="participantes"]').addEventListener('change', e => {
+  const s = e.target.closest('[data-sgsel]'); if (s){ rec.parts[s.dataset.sgsel][+s.dataset.i].sel = s.checked; renderSG(s.dataset.sgsel); return; }
+  const a = e.target.closest('[data-sgall]'); if (a){ rec.parts[a.dataset.sgall].forEach(r => r.sel = a.checked); renderSG(a.dataset.sgall); }
+});
+$('[data-body="participantes"]').addEventListener('click', e => {
+  const b = e.target.closest('[data-sgact]');
+  if (b){
+    const k = b.dataset.k, act = b.dataset.sgact, rows = k ? rec.parts[k] : [];
+    if (act === 'new') return pqOpen();
+    if (act === 'more') return toast('Más comandos: Actualizar, Ver en Excel, Exportar…');
+    if (act === 'edit') return toast('Editar: en el CRM abre el formulario del Participante seleccionado.');
+    if (act === 'deact') return toast('Desactivar: en el CRM pide confirmación y el participante pasa a Inactivo (sale de esta vista).');
+    if (act === 'del'){
+      const s = rows.filter(r => r.sel), n = s.length;
+      return dlg(n===1 ? `¿Desea eliminar permanentemente este Participante «${s[0].nom}»?` : `¿Desea eliminar permanentemente estos ${n} Participantes?`, 'Esta acción no se puede deshacer.', () => {
+        rec.parts[k] = rows.filter(r => !r.sel); renderSG(k);
+        logEv('js','Participante eliminado', s.map(r => `«${r.nom}»`).join('<br>'));
+        toast(n===1 ? 'Se eliminó 1 Participante' : `Se eliminaron ${n} Participantes`);
+      }, {title:'Confirmar eliminación', ok:'Eliminar', cancel:true});
+    }
+    return;
+  }
+  if (e.target.closest('input,a,.pop')) return;
+  const tr = e.target.closest('tr[data-row]'); if (!tr) return;
+  const k = tr.closest('.sgw').dataset.sg; rec.parts[k].forEach((r,i) => r.sel = i === +tr.dataset.row); renderSG(k);
+});
+/* participantes ficticios por proyecto */
+const P_DOC = ['Ana Prueba López','Carlos Ejemplo Ruiz','Lucía Demo Torres','Jorge Ficticio Peña','Elena Muestra Díaz','Raúl Simulado Vega'];
+const P_ADI = [['Colaborador Externo Uno','colaborador1@ejemplo.mx','Estadístico'],['Colaboradora Externa Dos','colaboradora2@ejemplo.mx','Asesora metodológica']];
+const P_PAC = [['PACIENTE PRUEBA UNO','Mujer',46],['PACIENTE PRUEBA DOS','Hombre',63],['PACIENTE PRUEBA TRES','Mujer',58],['PACIENTE PRUEBA CUATRO','Hombre',39],['PACIENTE PRUEBA CINCO','Mujer',71]];
+const mailOf = n => n.split(' ').slice(0,2).join('.').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'') + '@ejemplo.mx';
+/* ---------- Creación rápida: Participante (crm_participante) ---------- */
+const P_TIPOS = [[1,'Residente'],[2,'Becario'],[3,'Tutor y/o adscrito'],[4,'Paciente'],[5,'Otro']];
+// contactos ficticios; "otro" = ya es participante activo en otro protocolo
+const P_CONTACTOS = [...P_PAC.map(([nom,sexo,edad],k)=>({nom,sexo,edad,mail:'paciente'+(k+1)+'@ejemplo.mx',tel:'55000000'+(10+k)})),
+  {nom:'PACIENTE PRUEBA SEIS', sexo:'Hombre', edad:52, mail:'paciente6@ejemplo.mx', tel:'5500000016', otros:['INV-ACA-000131']},
+  {nom:'PACIENTE PRUEBA SIETE', sexo:'Mujer', edad:33, mail:'paciente7@ejemplo.mx', tel:'5500000017'},
+  {nom:'PACIENTE PRUEBA OCHO', sexo:'Hombre', edad:67, mail:'paciente8@ejemplo.mx', tel:'5500000018', otros:['INV-ACA-000124','INV-ACA-000138']}];
+const MAX_PROT_PAC = 2;   // cambio solicitado: un paciente puede pertenecer a dos protocolos académicos
+let pq = {};
+function pqLookupHTML(k, v, ph){
+  return `<div class="lk ${v?'has':''}"><span class="lkv"><span class="pav" style="width:20px;height:20px">${v?initials(v):''}</span><a href="#" onclick="return false">${v||''}</a><button type="button" class="lkx" data-pclr="${k}" title="Quitar">✕</button></span>${v?'':`<input data-pin="${k}" placeholder="${ph}" autocomplete="off">`}<span class="lks" aria-hidden="true">⌕</span></div><div class="qdd" data-pdd="${k}"></div><div class="qmsg">Campo obligatorio.</div>`;
+}
+function pqRules(){
+  const t = pq.tipo;
+  const vis = {usr:[1,2,3].includes(t), pac:t===4, nom:t===5, cargo:t===5, mail:t===5};
+  Object.entries(vis).forEach(([k,on]) => { const f = $(`.qf[data-p="${k}"]`); f.classList.toggle('hide', !on); f.classList.toggle('required', on); if (!on) f.classList.remove('invalid'); });
+}
+function pqRender(){
+  const t = P_TIPOS.find(x => x[0]===pq.tipo);
+  $('#pqTipoTxt').textContent = t ? t[1] : '--Seleccionar--'; $('#pqTipoTxt').classList.toggle('ph', !t);
+  const medico = ['medico_si','medico_no'].includes($('#role').value);
+  const opts = medico ? P_TIPOS.filter(x => x[0]===4) : P_TIPOS;   // validamedicoparticipante: el médico solo puede elegir Paciente
+  $('#pqTipoList').innerHTML = `<button type="button" data-tipo="" class="${!pq.tipo?'on':''}">--Seleccionar--</button>` + opts.map(([v,l]) => `<button type="button" data-tipo="${v}" class="${pq.tipo===v?'on':''}">${l}</button>`).join('');
+  $('.qlk[data-pl="usr"]').innerHTML = pqLookupHTML('usr', pq.usr, 'Buscar Participante');
+  $('.qlk[data-pl="pac"]').innerHTML = pqLookupHTML('pac', pq.pac && pq.pac.nom, 'Buscar Paciente');
+  pqRules();
+}
+function pqShowDD(k, q=''){
+  const dd = $(`[data-pdd="${k}"]`); $$('#pqBody .qdd').forEach(d => d!==dd && d.classList.remove('on'));
+  const src = k==='usr' ? P_DOC : P_CONTACTOS.map(c => c.nom);
+  const f = src.filter(o => o.toLowerCase().includes(q.toLowerCase()));
+  dd.innerHTML = `<div class="qh">${k==='usr'?'Usuarios':'Contactos'} · ${f.length} resultado(s)</div>` + (f.length ? f.map(o => `<button type="button" data-ppick="${k}" data-v="${o}"><span class="pav" style="width:20px;height:20px">${initials(o)}</span>${o}</button>`).join('') : '<div class="none">No se encontraron registros.</div>');
+  dd.classList.add('on');
+}
+function pqOpen(){
+  if (!rec.created){ dlg('Guarde el Proyecto académico antes de agregar participantes.', 'El subgrid solo permite crear registros relacionados cuando el proyecto ya existe.'); return; }
+  pq = {tipo:null, usr:'', pac:null};
+  ['#pqNom','#pqCargo','#pqMail'].forEach(s => $(s).value = '');
+  $$('#pqBody .qf').forEach(f => f.classList.remove('invalid'));
+  $('#pqAca').textContent = rec.crm_name || rec.folio;
+  pqRender(); $('#pqOv').classList.add('on');
+  logEv('rn','RN-Participantes-02 / 04','Hay Proyecto académico → se muestra y requiere <b>Tipo participante</b>; se ocultan Tipo de industria y Proyecto de industria.');
+  if (['medico_si','medico_no'].includes($('#role').value)) logEv('js','validamedicoparticipante (OnLoad)','Rol Médico → Tipo participante solo ofrece <b>Paciente</b>.');
+}
+function pqClose(){ $('#pqOv').classList.remove('on'); $('#pqTipo').classList.remove('open'); }
+function pqSave(){
+  let ok = true;
+  const bad = (k, cond) => { $(`.qf[data-p="${k}"]`).classList.toggle('invalid', cond); if (cond) ok = false; };
+  bad('tipo', !pq.tipo);
+  if ([1,2,3].includes(pq.tipo)) bad('usr', !pq.usr);
+  if (pq.tipo===4) bad('pac', !pq.pac);
+  if (pq.tipo===5){ bad('nom', !$('#pqNom').value.trim()); bad('cargo', !$('#pqCargo').value.trim()); bad('mail', !$('#pqMail').value.trim()); }
+  if (!ok){ toast('Faltan campos obligatorios.'); return; }
+  const tipoTxt = P_TIPOS.find(x=>x[0]===pq.tipo)[1];
+  let k, row, nombre;
+  if (pq.tipo===4){ const c = pq.pac; k='pac'; nombre=c.nom; row = {cons:'No', nom:c.nom, edad:c.edad, sexo:c.sexo, mail:c.mail, tel:c.tel, est:'Activo'}; }
+  else if (pq.tipo===5){ k='adi'; nombre=$('#pqNom').value.trim(); row = {nom:nombre, mail:$('#pqMail').value.trim(), cargo:$('#pqCargo').value.trim(), est:'Activo'}; }
+  else { k='dec'; nombre=pq.usr; row = {tipo:tipoTxt, nom:pq.usr, mail:mailOf(pq.usr), est:'Activo'}; }
+  rec.parts[k].push(row); renderSG(k); pqClose();
+  logEv('wf','APEC-WF-Participantes-64 · Concatena nombre', `Participante «${nombre}» (${tipoTxt}) → se arma el Nombre con el participante y el proyecto.`);
+  toast('Participante guardado');
+}
+$('#pqTipoBtn').addEventListener('click', e => { e.stopPropagation(); $('#pqTipo').classList.toggle('open'); });
+$('#pqTipoList').addEventListener('click', e => {
+  const b = e.target.closest('[data-tipo]'); if (!b) return;
+  pq.tipo = b.dataset.tipo ? +b.dataset.tipo : null; $('#pqTipo').classList.remove('open');
+  pqRender(); if (pq.tipo) $('.qf[data-p="tipo"]').classList.remove('invalid');
+  const txt = {1:'Participante (usuario)',2:'Participante (usuario)',3:'Participante (usuario)',4:'Paciente',5:'Nombre otro participante, Cargo en el proyecto y Mail'}[pq.tipo];
+  logEv('rn','RN-Participantes-01 · Solicitar otro', pq.tipo ? `Tipo «${P_TIPOS.find(x=>x[0]===pq.tipo)[1]}» → se muestra y requiere: <b>${txt}</b>.` : 'Sin tipo → se ocultan los campos del participante.');
+});
+$('#pqBody').addEventListener('click', e => {
+  if (!e.target.closest('#pqTipo')) $('#pqTipo').classList.remove('open');
+  const clr = e.target.closest('[data-pclr]'); if (clr){ pq[clr.dataset.pclr] = clr.dataset.pclr==='pac' ? null : ''; pqRender(); return; }
+  const p = e.target.closest('[data-ppick]');
+  if (p){
+    const k = p.dataset.ppick, v = p.dataset.v;
+    if (k==='usr'){ pq.usr = v; pqRender(); $('.qf[data-p="usr"]').classList.remove('invalid'); return; }
+    const c = P_CONTACTOS.find(x => x.nom === v);
+    const otros = c.otros || [], aqui = rec.parts.pac.some(r => r.nom === v && r.est === 'Activo');
+    pq.pac = c; pqRender(); $('.qf[data-p="pac"]').classList.remove('invalid');
+    const clear = () => { pq.pac = null; pqRender(); };
+    if (aqui){
+      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» ya es participante de <b>este</b> protocolo → alerta y se limpia el campo.`);
+      dlg('Este paciente ya se encuentra dado de alta en este protocolo', 'Simulación de ValidaPacienteprotocolo con el cambio solicitado.', clear);
+    } else if (otros.length >= MAX_PROT_PAC){
+      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» ya está activo en ${otros.length} protocolos académicos (${otros.join(', ')}) → alcanza el máximo de ${MAX_PROT_PAC}; alerta y se limpia.`);
+      dlg(`Este paciente ya pertenece a ${MAX_PROT_PAC} protocolos académicos activos`, `Protocolos: ${otros.join(', ')}. Cambio solicitado: un paciente puede pertenecer como máximo a dos protocolos académicos.`, clear);
+    } else if (otros.length){
+      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» está activo en otro protocolo académico (${otros[0]}) → <b>se permite</b> (máximo ${MAX_PROT_PAC}). <span style="color:var(--warn)">Hoy el CRM lo bloquea.</span>`);
+      toast(`Aviso: el paciente también participa en ${otros[0]} (permitido hasta ${MAX_PROT_PAC} protocolos).`);
+    }
+    return;
+  }
+  const inp = e.target.closest('[data-pin]'); if (inp){ pqShowDD(inp.dataset.pin, inp.value); return; }
+  const lk = e.target.closest('.qlk .lk'); if (lk && !lk.classList.contains('has')){ const i = lk.querySelector('input'); i.focus(); pqShowDD(i.dataset.pin, i.value); return; }
+  if (!e.target.closest('.qdd')) $$('#pqBody .qdd').forEach(d => d.classList.remove('on'));
+});
+$('#pqBody').addEventListener('input', e => {
+  const i = e.target.closest('[data-pin]'); if (i) return pqShowDD(i.dataset.pin, i.value);
+  const f = e.target.closest('.qf'); if (f && e.target.value.trim()) f.classList.remove('invalid');
+});
+$('#pqClose').addEventListener('click', pqClose);
+$('#pqCancel').addEventListener('click', pqClose);
+$('#pqSave').addEventListener('click', pqSave);
+$('#pqOv').addEventListener('click', e => { if (e.target.id === 'pqOv') pqClose(); });
+document.addEventListener('keydown', e => { if (e.key==='Escape' && $('#pqOv').classList.contains('on') && !$('#dlgOv').classList.contains('on')) pqClose(); });
+function genParts(i, st, clave){
+  const dec = [{tipo:'Tutor y/o adscrito', nom:P_DOC[i%6], mail:mailOf(P_DOC[i%6]), est:'Activo'}];
+  if (st !== S.CAP) dec.push({tipo:'Residente', nom:P_DOC[(i+2)%6], mail:mailOf(P_DOC[(i+2)%6]), est:'Activo'});
+  if (clave && i%2) dec.push({tipo:'Becario', nom:P_DOC[(i+4)%6], mail:mailOf(P_DOC[(i+4)%6]), est:'Activo'});
+  const adi = clave && i%3===0 ? [ {nom:P_ADI[i%2][0], mail:P_ADI[i%2][1], cargo:P_ADI[i%2][2], est:'Activo'} ] : [];
+  const npac = clave ? 2 + i%3 : (st===S.CAP ? 0 : 1);
+  const pac = P_PAC.slice(0, npac).map(([nom,sexo,edad],k) => ({cons: clave && (k+i)%3 ? 'Sí' : 'No', nom, edad, sexo, mail:'paciente'+(k+1)+'@ejemplo.mx', tel:'55000000'+String(10+k+i%10), est:'Activo'}));
+  return {dec, adi, pac};
 }
 
 /* ---------- business rules (client) ---------- */
@@ -918,7 +1238,7 @@ function logEv(kind, title, html){
 function notify(kind,msg){ $('#notifs').innerHTML = `<p class="notif ${kind}">${msg}</p>`; }
 function clearNotifs(){ $('#notifs').innerHTML=''; }
 let tt; function toast(m){ const el=$('#toast'); el.textContent=m; el.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),2200); }
-function openTab(t){ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); $$('[data-body]').forEach(d=>d.classList.toggle('hidden',d.dataset.body!==t)); requestAnimationFrame(autoGrow); }
+function openTab(t){ $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t)); $$('[data-body]').forEach(d=>d.classList.toggle('hidden',d.dataset.body!==t)); $('#formMode .body').classList.toggle('wide', t==='participantes'); requestAnimationFrame(autoGrow); }
 
 /* ---------- events ---------- */
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
@@ -980,12 +1300,137 @@ const S = {CAP:1, PJ:100000000, PC:100000001, AP:100000002, VE:100000003, RJ:100
 const OTHERS = ['Dra. Investigadora Prueba A','Dr. Investigador Prueba B','Dra. Investigadora Prueba C'];
 const INEXT_FULL = 'Documentos adjuntos\nConsentimiento informado aprobado\nCartas de aprobación de Comités de Ética en Investigación\nPresupuesto\nCuestionario';
 const INEXT_INI = 'Documentos adjuntos\nProtocolo en revisión';
-const INS_CAT = ['Lente intraocular (ejemplo)','Tomografía de coherencia óptica (ejemplo)','Gotas lubricantes (ejemplo)','Campimetría computarizada (ejemplo)','Fotografía de fondo de ojo (ejemplo)'];
-$('#insNew').addEventListener('click', () => {
-  const p = INS_CAT.find(x => !insumos.some(r => r.p === x)) || `Insumo de ejemplo ${insumos.length+1}`;
-  insumos.push({p, c:10, d:10}); renderGrids();
-  logEv('js','Listado de insumo creado', `«${p}» · Cantidad 10 · Disponibles 10 (en el CRM se abre el formulario rápido del listado)`);
+/* catálogo de insumos: Jerarquía > Categoría > Subcategoría 1 > Subcategoría 2 > Insumo (extracto de la estructura real) */
+const CATALOGO = {
+  'VENTAS': {
+    'Servicios hospitalarios': {
+      'Estudios de Diagnostico e Imagenología': {
+        'Imagenología': ['OCT (Tomografía coherente)','UBM','Topografía corneal','Fluorangiografía de campo amplio','Fotografía de fondo de ojo','Estudio de Campos Visuales','Microscopía especular','IOL Master (Segmento Anterior)'],
+        'Refracción': ['Refracción (Óptica - vertex)'],
+        'Patología': ['Biopsia'],
+        'Microbiología': ['Cultivo de Sec. Conjuntival','Cultivos diversos'],
+      },
+      'Consulta': {
+        'Retina': ['Consulta subsecuente de evolución de Retina'],
+        'Córnea': ['Consulta subsecuente de evolución de Córnea'],
+        'Glaucoma': ['Consulta subsecuente de evolución de Glaucoma'],
+        'Oculoplastica Órbita': ['Consulta subsecuente de evolución de Oculoplástica Órbita','Consulta programación de cirugía de Oculoplástica Órbita'],
+        'Segmento Anterior': ['Consulta subsecuente de evolución de Segmento Anterior'],
+      },
+      'Cirugías': { 'General': ['Procedimiento quirúrgico por Protocolo de Investigación'] },
+      'Tratamientos': { 'Aplicación de Intravítreos': ['Procedimiento de aplicación de medicamento intravítreo'] },
+      'Investigación': { 'Protocolos de la Industria': ['Toma y manejo de muestra (protocolo)'] },
+    },
+    'Venta Farmacia': { 'Medicamentos generales': { 'Gotas': ['Lubricante oftálmico (ejemplo)','Antibiótico oftálmico (ejemplo)'] } },
+  },
+  'COMPRAS': {
+    'Insumos': { 'Material de curación': { 'Quirófano': ['Campo quirúrgico (ejemplo)','Gasas estériles (ejemplo)'] } },
+  },
+};
+const qcLevels = [['jer','Jerarquia'],['cat','Categoria'],['s1','Subcategoría 1'],['s2','Subcategoría 2'],['prod','Nombre del insumo']];
+const qcPh = {jer:'Buscar Jerarquia', cat:'Buscar Categoria', s1:'---', s2:'---', prod:'Buscar Nombre del insumo'};
+const INS_CAT = Object.values(CATALOGO.VENTAS['Servicios hospitalarios']['Estudios de Diagnostico e Imagenología']).flat();
+let qv = {};
+function qcOptions(k){
+  let node = CATALOGO;
+  for (const [lk] of qcLevels){ if (lk===k) break; if (!qv[lk]) return null; node = node[qv[lk]]; }
+  return Array.isArray(node) ? node : Object.keys(node);
+}
+function qcRender(){
+  qcLevels.forEach(([k]) => {
+    const host = $(`.qlk[data-q="${k}"]`), v = qv[k];
+    host.innerHTML = `<div class="lk ${v?'has':''}"><span class="lkv"><svg class="lkic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" fill="none" stroke="currentColor"/><path d="M1.5 6h13M6 6v7.5" stroke="currentColor" fill="none"/></svg><a href="#" onclick="return false">${v||''}</a><button type="button" class="lkx" data-clr="${k}" title="Quitar">✕</button></span>${v?'':`<input data-in="${k}" placeholder="${qcPh[k]}" autocomplete="off">`}<span class="lks" aria-hidden="true">⌕</span></div><div class="qdd" data-dd="${k}"></div><div class="qmsg">${k==='prod'?'Campo obligatorio.':'Campo obligatorio.'}</div>`;
+  });
+}
+function qcShowDD(k, q=''){
+  const dd = $(`[data-dd="${k}"]`), opts = qcOptions(k);
+  $$('.qdd').forEach(d => d!==dd && d.classList.remove('on'));
+  if (!opts){ const parent = qcLevels[qcLevels.findIndex(x=>x[0]===k)-1][1]; dd.innerHTML = `<div class="none">Primero seleccione ${parent}: la búsqueda está filtrada por ese campo.</div>`; dd.classList.add('on'); return; }
+  const f = opts.filter(o => o.toLowerCase().includes(q.toLowerCase()));
+  dd.innerHTML = `<div class="qh">${f.length} resultado(s)</div>` + (f.length ? f.map(o=>`<button type="button" data-pick="${k}" data-v="${o.replace(/"/g,'&quot;')}">${o}</button>`).join('') : '<div class="none">No se encontraron registros.</div>');
+  dd.classList.add('on');
+}
+function qcSet(k, v){
+  qv[k] = v;
+  const i = qcLevels.findIndex(x=>x[0]===k);
+  qcLevels.slice(i+1).forEach(([kk]) => { if (qv[kk] && !(qcOptions(kk)||[]).includes(qv[kk])) qv[kk] = ''; });
+  qcRender();
+  if (v) $(`.qf[data-q="${k}"]`).classList.remove('invalid');
+  if (k==='prod' && v && insumos.some(r => r.p === v)){
+    logEv('js','ValidaInsumoDuplicado', `«${v}» ya existe en este protocolo → alerta y se limpia el campo.`);
+    dlg('El producto seleccionado ya se encuentra dado de alta en el protocolo', 'Simulación del script ValidaInsumoDuplicado (OnChange de Nombre del insumo).', () => { qv.prod=''; qcRender(); });
+  }
+}
+function dlg(msg, sub, cb, opt={}){
+  $('#dlgTitle').textContent = opt.title || ''; $('#dlgTitle').classList.toggle('hidden', !opt.title);
+  $('#dlgMsg').textContent = msg; $('#dlgSub').textContent = sub||'';
+  $('#dlgOk').textContent = opt.ok || 'Aceptar';
+  $('#dlgCancel').classList.toggle('hidden', !opt.cancel);
+  $('#dlgOv').classList.add('on');
+  $('#dlgOk').onclick = () => { $('#dlgOv').classList.remove('on'); cb && cb(); };
+  $('#dlgCancel').onclick = () => $('#dlgOv').classList.remove('on');
+  $('#dlgOk').focus();
+}
+/* selección y eliminación en el subgrid de insumos */
+$('#gInsumos').addEventListener('change', e => { const c = e.target.closest('[data-isel]'); if (!c) return; insumos[+c.dataset.isel].sel = c.checked; renderGrids(); });
+$('#gInsumos').addEventListener('click', e => {
+  if (e.target.closest('input,button,a,.pop')) return;
+  const tr = e.target.closest('tr'); const c = tr && tr.querySelector('[data-isel]'); if (!c) return;
+  insumos.forEach((r,i) => r.sel = i === +c.dataset.isel); renderGrids();   // clic en la fila: selecciona solo esa
 });
+$('#insAll').addEventListener('change', e => { insumos.forEach(r => r.sel = e.target.checked); renderGrids(); });
+$('#insDel').addEventListener('click', () => {
+  const s = insumos.filter(r => r.sel), n = s.length; if (!n) return;
+  dlg(n === 1 ? `¿Desea eliminar permanentemente este Listado de insumo «${s[0].p}»?` : `¿Desea eliminar permanentemente estos ${n} Listados de insumo?`,
+      'Esta acción no se puede deshacer.', () => {
+        insumos = insumos.filter(r => !r.sel); renderGrids();
+        logEv('js','Listado de insumo eliminado', s.map(r => `«${r.p}» (Cantidad ${r.c}, Disponibles ${r.d})`).join('<br>'));
+        toast(n === 1 ? 'Se eliminó 1 Listado de insumo' : `Se eliminaron ${n} Listados de insumo`);
+      }, {title:'Confirmar eliminación', ok:'Eliminar', cancel:true});
+});
+$('#insEdit').addEventListener('click', () => toast('Editar: en el CRM abre el formulario del Listado de insumo seleccionado.'));
+$('#insAct').addEventListener('click', () => toast('Activar: en el CRM reactiva los listados seleccionados.'));
+$('#insDeact').addEventListener('click', () => toast('Desactivar: en el CRM pide confirmación y deja los listados inactivos (ya no aparecen en esta vista).'));
+function qcOpen(){
+  if (!rec.created){ dlg('Guarde el Proyecto académico antes de agregar insumos.', 'El subgrid solo permite crear registros relacionados cuando el proyecto ya existe.'); return; }
+  qv = {jer:'VENTAS', cat:'', s1:'', s2:'', prod:''};
+  $('#qcCant').value = ''; $('#qcAca').textContent = rec.crm_name || rec.folio;
+  $$('.qf').forEach(f=>f.classList.remove('invalid'));
+  qcRender(); $('#qcOv').classList.add('on');
+  logEv('rn','RN-Listado-03 · Establecer jerarquía','Jerarquia vacía → se establece <b>VENTAS</b>.');
+  logEv('rn','RN-Listado-01 · Mostrar ocultar proyectos','Hay Proyecto académico → se muestra; se ocultan Paciente, Proyecto de industria y Cita.');
+  const jef = $('#role').value === 'jefatura';
+  if (rec.statuscode !== 1 && !jef){
+    logEv('js','ValidaInsumos (OnLoad)', `Estatus «${STATUS[rec.statuscode]}» y el usuario no es Jefatura → alerta y se cierra.`);
+    dlg('Solamente pueden capturarse insumos al protocolo cuando este se encuentra en etapa de Captura', 'Simulación del script ValidaInsumos: después de la alerta, el formulario de creación rápida se cierra. Jefatura de investigación sí puede capturar en cualquier etapa.', qcClose);
+  } else logEv('js','ValidaInsumos (OnLoad)', rec.statuscode===1 ? 'Proyecto en Captura → se permite capturar.' : 'Rol Jefatura de investigación → se permite capturar aunque no esté en Captura.');
+}
+function qcClose(){ $('#qcOv').classList.remove('on'); }
+function qcSave(){
+  let ok = true;
+  qcLevels.forEach(([k]) => { const bad = !qv[k]; $(`.qf[data-q="${k}"]`).classList.toggle('invalid', bad); if (bad) ok = false; });
+  const c = $('#qcCant').value, badC = c === '' || +c < 0;
+  $('.qf[data-q="cant"]').classList.toggle('invalid', badC); if (badC) ok = false;
+  if (!ok){ toast('Faltan campos obligatorios.'); return; }
+  insumos.push({p:qv.prod, c:+c, d:+c}); renderGrids(); qcClose();
+  logEv('js','Listado de insumo creado', `«${qv.prod}» · ${qv.cat} › ${qv.s1} › ${qv.s2}<br>seteadisponible: Disponibles = Back Cantidad = <b>${+c}</b> · pintaNombre: Nombre = «${qv.prod}»`);
+  toast('Listado de insumo guardado');
+}
+$('#insNew').addEventListener('click', qcOpen);
+$('#qcClose').addEventListener('click', qcClose);
+$('#qcCancel').addEventListener('click', qcClose);
+$('#qcSave').addEventListener('click', qcSave);
+$('#qcOv').addEventListener('click', e => { if (e.target.id === 'qcOv') qcClose(); });
+$('#qcCant').addEventListener('change', () => { if ($('#qcCant').value!=='') $('.qf[data-q="cant"]').classList.remove('invalid'); });
+$('#qcBody').addEventListener('click', e => {
+  const clr = e.target.closest('[data-clr]'); if (clr){ qcSet(clr.dataset.clr, ''); const i=$(`[data-in="${clr.dataset.clr}"]`); i&&i.focus(); return; }
+  const p = e.target.closest('[data-pick]'); if (p){ qcSet(p.dataset.pick, p.dataset.v); return; }
+  const inp = e.target.closest('[data-in]'); if (inp){ qcShowDD(inp.dataset.in, inp.value); return; }
+  const lk = e.target.closest('.qlk .lk'); if (lk && !lk.classList.contains('has')){ const i = lk.querySelector('input'); i.focus(); qcShowDD(i.dataset.in, i.value); return; }
+  if (!e.target.closest('.qdd')) $$('.qdd').forEach(d=>d.classList.remove('on'));
+});
+$('#qcBody').addEventListener('input', e => { const i = e.target.closest('[data-in]'); if (i) qcShowDD(i.dataset.in, i.value); });
+document.addEventListener('keydown', e => { if (e.key==='Escape' && $('#qcOv').classList.contains('on') && !$('#dlgOv').classList.contains('on')) qcClose(); });
 $('#insAdd').addEventListener('click', () => toast('Agregar Listado de insumo: en el CRM abre la búsqueda de listados existentes para vincularlos.'));
 $('#insMore').addEventListener('click', () => toast('Más comandos: Actualizar, Ver en Excel, Exportar…'));
 // [título, clave, creado, inicio, término, presentación, pacientes, estatus, especialidad, mío]
@@ -1081,6 +1526,7 @@ function openRecord(i){
   if (r.clave){ rec.crm_fecha_aprobacion_comite = addMonthsDays(r.ini,0,-7);
     rec.crm_fecha_reporte_semestre = addMonthsDays(rec.crm_fecha_aprobacion_comite,5,15); rec.crm_fecha_reporte_anual = addMonthsDays(rec.crm_fecha_aprobacion_comite,11,15); }
   if (r.st===S.FIN) rec.crm_finalizar='1';
+  rec.parts = genParts(i, r.st, r.clave);
   // los proyectos con clave de comités traen insumos de ejemplo; los de captura, vacío
   if (r.clave) insumos = INS_CAT.slice(0, 2 + i % 3).map((p,k) => { const c = [20,40,30,10][k]; return {p, c, d: r.st===S.FIN ? 0 : c - (i*3+k*5) % (c/2)}; });
   saved = {...rec};
