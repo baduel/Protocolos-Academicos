@@ -783,7 +783,7 @@ table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
 
       <h2 id="d-obs">11. Hallazgos del funcionamiento actual</h2>
       <ul class="obs">
-        <li><span class="tag r">Brecha</span> <b>Pacientes en dos protocolos académicos:</b> el script <code>ValidaPacienteprotocolo</code> (al elegir Paciente en Participante) bloquea a cualquier paciente que ya tenga una participación activa, en este o en otro protocolo. Se pidió que un paciente pueda pertenecer a dos protocolos académicos. El mockup ya simula esa regla: permite un segundo protocolo y bloquea el tercero o un duplicado en el mismo protocolo.</li>
+        <li><span class="tag r">Brecha</span> <b>Paciente en 2 protocolos al mismo tiempo:</b> hoy el script <code>ValidaPacienteprotocolo</code> (al elegir Paciente en Participante) bloquea a cualquier paciente que ya tenga una participación activa, en este o en otro protocolo, académico o de industria. Se pidió que un paciente <b>sí pueda estar en 2 protocolos al mismo tiempo</b>. El mockup ya simula esa regla: permite un segundo protocolo activo y bloquea el tercero o un duplicado en el mismo protocolo. Los protocolos finalizados no cuentan.</li>
         <li><span class="tag r">Brecha</span> El estatus <b>Vencido</b> existe, pero ningún flujo lo asigna y no hay ningún campo de vigencia. Hoy no hay proyectos vencidos.</li>
         <li><span class="tag r">Brecha</span> Los <b>recordatorios de reportes</b> semestral y anual no se envían: WF-87 calcula las fechas, pero el flujo que notifica está en <i>Borrador</i>, y su primera condición está incompleta.</li>
         <li><span class="tag r">Brecha</span> <b>Reportes de investigación</b> no se usan: hay 0 registros, ni siquiera de proyectos finalizados.</li>
@@ -843,7 +843,7 @@ table.lv input[type=checkbox]{width:16px;height:16px;accent-color:var(--brand)}
       <div class="f qf hide" data-p="cargo"><label>Cargo en el proyecto<span class="star">*</span><span class="ln">crm_cargo · RN-Participantes-01</span></label><div><input id="pqCargo" maxlength="100" placeholder="---"></div><div class="qmsg">Campo obligatorio.</div></div>
       <div class="f qf hide" data-p="mail"><label>Mail<span class="star">*</span><span class="ln">crm_mail · RN-Participantes-01</span></label><div><input id="pqMail" type="email" maxlength="100" placeholder="---"></div><div class="qmsg">Campo obligatorio.</div></div>
       <div class="f qf" data-p="aca"><label>Proyecto académico<span class="ln">crm_academico_id · RN-Participantes-04</span></label><div><div class="lk has qaca"><span class="lkv"><svg class="lkic" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13" rx="1" fill="none" stroke="currentColor"/><path d="M5 5h6M5 8h6M5 11h4" stroke="currentColor"/></svg><a href="#" id="pqAca" onclick="return false"></a></span><span class="lks" aria-hidden="true">⌕</span></div></div></div>
-      <p class="technote">Oculto: Tipo participante de industria (<code>crm_tipo_industria</code>, RN-Participantes-02) y Proyecto de industria (RN-Participantes-04). Nombre (<code>crm_name</code>) lo arma el flujo APEC-WF-Participantes-64 al guardar.<br><span class="pill y">Cambio solicitado</span> Un paciente puede pertenecer a <b>dos protocolos académicos</b>. Hoy <code>ValidaPacienteprotocolo</code> bloquea al paciente si tiene cualquier participación activa. En el mockup se permite una segunda y se bloquea la tercera o un duplicado en el mismo protocolo. Prueba con PACIENTE PRUEBA SEIS (1 protocolo) y OCHO (2).</p>
+      <p class="technote">Oculto: Tipo participante de industria (<code>crm_tipo_industria</code>, RN-Participantes-02) y Proyecto de industria (RN-Participantes-04). Nombre (<code>crm_name</code>) lo arma el flujo APEC-WF-Participantes-64 al guardar.<br><span class="pill y">Cambio solicitado</span> Un paciente <b>sí puede estar en 2 protocolos al mismo tiempo</b>, académicos o de industria. Hoy <code>ValidaPacienteprotocolo</code> lo bloquea si tiene cualquier participación activa. En el mockup se permite el segundo protocolo activo y se bloquea el tercero o un duplicado en el mismo protocolo; los finalizados no cuentan. Prueba con PACIENTE PRUEBA SEIS (1 activo), SIETE (1 finalizado) y OCHO (2 activos).</p>
     </div>
     <footer><button type="button" class="qbtn pri" id="pqSave">Guardar y cerrar</button><button type="button" class="qbtn" id="pqCancel">Cancelar</button></footer>
   </aside>
@@ -993,10 +993,10 @@ const mailOf = n => n.split(' ').slice(0,2).join('.').toLowerCase().normalize('N
 const P_TIPOS = [[1,'Residente'],[2,'Becario'],[3,'Tutor y/o adscrito'],[4,'Paciente'],[5,'Otro']];
 // contactos ficticios; "otro" = ya es participante activo en otro protocolo
 const P_CONTACTOS = [...P_PAC.map(([nom,sexo,edad],k)=>({nom,sexo,edad,mail:'paciente'+(k+1)+'@ejemplo.mx',tel:'55000000'+(10+k)})),
-  {nom:'PACIENTE PRUEBA SEIS', sexo:'Hombre', edad:52, mail:'paciente6@ejemplo.mx', tel:'5500000016', otros:['INV-ACA-000131']},
-  {nom:'PACIENTE PRUEBA SIETE', sexo:'Mujer', edad:33, mail:'paciente7@ejemplo.mx', tel:'5500000017'},
-  {nom:'PACIENTE PRUEBA OCHO', sexo:'Hombre', edad:67, mail:'paciente8@ejemplo.mx', tel:'5500000018', otros:['INV-ACA-000124','INV-ACA-000138']}];
-const MAX_PROT_PAC = 2;   // cambio solicitado: un paciente puede pertenecer a dos protocolos académicos
+  {nom:'PACIENTE PRUEBA SEIS', sexo:'Hombre', edad:52, mail:'paciente6@ejemplo.mx', tel:'5500000016', otros:['INV-ACA-000131 (académico)']},
+  {nom:'PACIENTE PRUEBA SIETE', sexo:'Mujer', edad:33, mail:'paciente7@ejemplo.mx', tel:'5500000017', fin:['INV-ACA-000146 (finalizado)']},
+  {nom:'PACIENTE PRUEBA OCHO', sexo:'Hombre', edad:67, mail:'paciente8@ejemplo.mx', tel:'5500000018', otros:['INV-ACA-000124 (académico)','Proyecto de industria de ejemplo (industria)']}];
+const MAX_PROT_PAC = 2;   // cambio solicitado: un paciente puede estar en 2 protocolos activos al mismo tiempo (académicos o de industria); los finalizados no cuentan
 let pq = {};
 function pqLookupHTML(k, v, ph){
   return `<div class="lk ${v?'has':''}"><span class="lkv"><span class="pav" style="width:20px;height:20px">${v?initials(v):''}</span><a href="#" onclick="return false">${v||''}</a><button type="button" class="lkx" data-pclr="${k}" title="Quitar">✕</button></span>${v?'':`<input data-pin="${k}" placeholder="${ph}" autocomplete="off">`}<span class="lks" aria-hidden="true">⌕</span></div><div class="qdd" data-pdd="${k}"></div><div class="qmsg">Campo obligatorio.</div>`;
@@ -1074,11 +1074,13 @@ $('#pqBody').addEventListener('click', e => {
       logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» ya es participante de <b>este</b> protocolo → alerta y se limpia el campo.`);
       dlg('Este paciente ya se encuentra dado de alta en este protocolo', 'Simulación de ValidaPacienteprotocolo con el cambio solicitado.', clear);
     } else if (otros.length >= MAX_PROT_PAC){
-      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» ya está activo en ${otros.length} protocolos académicos (${otros.join(', ')}) → alcanza el máximo de ${MAX_PROT_PAC}; alerta y se limpia.`);
-      dlg(`Este paciente ya pertenece a ${MAX_PROT_PAC} protocolos académicos activos`, `Protocolos: ${otros.join(', ')}. Cambio solicitado: un paciente puede pertenecer como máximo a dos protocolos académicos.`, clear);
+      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» ya está en ${otros.length} protocolos activos al mismo tiempo (${otros.join(', ')}) → alcanza el máximo de ${MAX_PROT_PAC}; alerta y se limpia.`);
+      dlg(`Este paciente ya se encuentra en ${MAX_PROT_PAC} protocolos activos al mismo tiempo`, `Protocolos: ${otros.join(', ')}. Cambio solicitado: un paciente puede estar como máximo en 2 protocolos activos a la vez; cuando uno se finaliza, puede entrar a otro.`, clear);
     } else if (otros.length){
-      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» está activo en otro protocolo académico (${otros[0]}) → <b>se permite</b> (máximo ${MAX_PROT_PAC}). <span style="color:var(--warn)">Hoy el CRM lo bloquea.</span>`);
-      toast(`Aviso: el paciente también participa en ${otros[0]} (permitido hasta ${MAX_PROT_PAC} protocolos).`);
+      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» está activo en otro protocolo (${otros[0]}) → <b>se permite</b>: quedará en 2 protocolos al mismo tiempo (máximo ${MAX_PROT_PAC}). <span style="color:var(--warn)">Hoy el CRM lo bloquea.</span>`);
+      toast(`Aviso: el paciente también participa en ${otros[0]} (permitido hasta ${MAX_PROT_PAC} protocolos al mismo tiempo).`);
+    } else if (c.fin){
+      logEv('js','ValidaPacienteprotocolo (OnChange Paciente)', `«${v}» solo tiene participación en un protocolo finalizado (${c.fin[0]}) → se permite; los protocolos finalizados no cuentan.`);
     }
     return;
   }
